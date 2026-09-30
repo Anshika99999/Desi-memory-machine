@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-rozha: var(--font-rozha), serif;
+  --font-yatra: var(--font-yatra), cursive;
+  --font-bebas: var(--font-bebas), sans-serif;
+  --font-kalam: var(--font-kalam), cursive;
+  --font-typewriter: var(--font-typewriter), monospace;
+
+  --color-paper: #eeece5;
+  --color-cream: #f5e5c2;
+  --color-ink: #171512;
+  --color-desired: #a51d25;
+  --color-sindoor: #d52c32;
+  --color-marigold: #f29b24;
+  --color-haldi: #f4c542;
+  --color-mehendi: #477044;
+  --color-peacock: #176a78;
+  --color-deepblue: #263d68;
+  --color-desipink: #d94c73;
+  --color-desipurple: #68466d;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom fonts utility classes */
+.font-rozha {
+  font-family: var(--font-rozha), serif;
+}
+.font-yatra {
+  font-family: var(--font-yatra), cursive;
+}
+.font-bebas {
+  font-family: var(--font-bebas), sans-serif;
+}
+.font-kalam {
+  font-family: var(--font-kalam), cursive;
+}
+.font-typewriter {
+  font-family: var(--font-typewriter), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Subtle physical paper grain texture overlay */
+.paper-grain {
+  background-color: #eeece5;
+  background-image: 
+    radial-gradient(#171512 0.35px, transparent 0.35px),
+    radial-gradient(#a51d25 0.3px, #eeece5 0.3px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  background-blend-mode: multiply;
+  opacity: 0.98;
+}
+
+/* Authentic physical shadows */
+.shadow-paper {
+  box-shadow: 
+    0 1px 1px rgba(23, 21, 18, 0.08),
+    0 4px 8px rgba(23, 21, 18, 0.12),
+    0 12px 24px rgba(23, 21, 18, 0.14);
+}
+
+.shadow-paper-heavy {
+  box-shadow: 
+    0 2px 2px rgba(23, 21, 18, 0.12),
+    0 8px 16px rgba(23, 21, 18, 0.18),
+    0 20px 40px rgba(23, 21, 18, 0.22);
+}
+
+.shadow-sticker {
+  filter: drop-shadow(0 2px 4px rgba(23, 21, 18, 0.18)) drop-shadow(0 6px 12px rgba(23, 21, 18, 0.14));
+}
+
+.shadow-sticker-hover {
+  filter: drop-shadow(0 8px 16px rgba(23, 21, 18, 0.28)) drop-shadow(0 16px 28px rgba(23, 21, 18, 0.2));
+}
+
+/* Realistic translucent adhesive tape */
+.tape-strip {
+  background: rgba(245, 235, 205, 0.72);
+  backdrop-filter: blur(0.5px);
+  border-left: 2px dashed rgba(220, 205, 170, 0.6);
+  border-right: 2px dashed rgba(220, 205, 170, 0.6);
+  box-shadow: 0 1px 3px rgba(23, 21, 18, 0.12);
+}
+
+.tape-corner {
+  background: rgba(250, 240, 215, 0.65);
+  box-shadow: 0 1px 2px rgba(23, 21, 18, 0.15);
+}
+
+/* Perforated Postage Stamp Border */
+.stamp-edge {
+  background: #faf7ee;
+  border: 1px dashed #d52c32;
+  box-shadow: 0 2px 5px rgba(23, 21, 18, 0.15);
+  position: relative;
+}
+
+/* Rubber Stamp Look */
+.rubber-stamp {
+  border: 2.5px solid currentColor;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.92;
+  mask-image: radial-gradient(circle, black 70%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+/* Smooth motion respecting user preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom Scrollbar for Drawer & Scrapbook */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #e2dfd5;
+}
+::-webkit-scrollbar-thumb {
+  background: #a51d25;
+  border-radius: 4px;
+  border: 2px solid #e2dfd5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d52c32;
 }
