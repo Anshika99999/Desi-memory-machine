@@ -1,4 +1,4 @@
-export interface Memory {
+﻿export interface Memory {
   id: string;
   archiveNumber: string;
   title: string;
@@ -38,11 +38,11 @@ Brijesh Uncle would approach it with surgical reverence, turning the serrated tu
 "Namashkar bhaiyo aur behno... main aapka dost Ameen Sayani bol raha hoon!"
 
 The scent of mustard oil puris being fried in the rasoi, the cool terrazzo floor under bare feet, and Geeta Dutt singing through warm monophonic frequencies. Nobody was allowed to speak until the countdown reached song number one.`,
-    image: '/assets/stickers/philips_radio.png',
+    image: '/assets/stickers_v2/philips_radio.png',
     stickers: [
-      '/assets/stickers/marigold_twins.png',
-      '/assets/stickers/vinyl_record_mood.png',
-      '/assets/stickers/chai_hindi_badge.png',
+      '/assets/stickers_v2/marigold_twins.png',
+      '/assets/stickers_v2/vinyl_record_mood.png',
+      '/assets/stickers_v2/chai_hindi_badge.png',
     ],
     tags: ['Ameen Sayani', 'Vividh Bharati', 'Godrej Almirah', 'Sunday Ritual'],
     relatedMemoryIds: ['mem-002', 'mem-003', 'mem-008'],
@@ -66,11 +66,11 @@ The scent of mustard oil puris being fried in the rasoi, the cool terrazzo floor
 Side A had Kumar Sanu, Alka Yagnik, and Bally Sagoo’s remix. Side B had two songs cut off midway right before the guitar solo because 45 minutes ran out.
 
 When your walkman batteries died, you inserted a hexagonal red-and-black Nataraj pencil into the cassette cog wheel and spun it frantically with your wrist to rewind to track three, saving two precious Eveready pencil cells.`,
-    image: '/assets/stickers/cassette_meri_playlist.png',
+    image: '/assets/stickers_v2/cassette_meri_playlist.png',
     stickers: [
-      '/assets/stickers/dil_mila_cassette.png',
-      '/assets/stickers/filmi_hai_hum.png',
-      '/assets/stickers/retro_sunglasses.png',
+      '/assets/stickers_v2/dil_mila_cassette.png',
+      '/assets/stickers_v2/filmi_hai_hum.png',
+      '/assets/stickers_v2/retro_sunglasses.png',
     ],
     tags: ['Cassette Culture', 'Walkman', 'Nataraj Pencil', 'Bollywood 90s'],
     relatedMemoryIds: ['mem-001', 'mem-004', 'mem-014'],
@@ -94,11 +94,11 @@ When your walkman batteries died, you inserted a hexagonal red-and-black Nataraj
 The tea was boiled four times until it turned the shade of antique teakwood. Poured from a staggering height of three feet into six ribbed glass tumblers standing in a wire caddy without spilling a single drop.
 
 You held the glass by the very rim because the bottom was hot enough to solder circuit boards. You dipped two Parle-G biscuits for exactly 1.5 seconds—a microsecond longer and the soggy biscuit drowned to the bottom forever.`,
-    image: '/assets/stickers/chai_glass.png',
+    image: '/assets/stickers_v2/chai_glass.png',
     stickers: [
-      '/assets/stickers/classic_tea_badge.png',
-      '/assets/stickers/chai_sutta_dosti.png',
-      '/assets/stickers/cutting_chai_tall.png',
+      '/assets/stickers_v2/classic_tea_badge.png',
+      '/assets/stickers_v2/chai_sutta_dosti.png',
+      '/assets/stickers_v2/cutting_chai_tall.png',
     ],
     tags: ['Tapri', 'Cutting Chai', 'Parle-G', 'Adrak Elaichi'],
     relatedMemoryIds: ['mem-006', 'mem-010', 'mem-012'],
@@ -122,11 +122,11 @@ You held the glass by the very rim because the bottom was hot enough to solder c
 The cinema hall smelled of cigarette smoke, cold air-conditioning, phenyl, and deep-fried triangle samosas wrapped in greaseproof butter paper that became transparent the moment oil touched it.
 
 When the heavy red velvet curtains parted with a mechanical rumble and the opening brass fanfare of the distributor logo played on the giant curved silver screen, eight hundred people erupted into whistling and coin-tossing.`,
-    image: '/assets/stickers/cinema_ticket_yellow.png',
+    image: '/assets/stickers_v2/cinema_ticket_yellow.png',
     stickers: [
-      '/assets/stickers/cinema_hall_red.png',
-      '/assets/stickers/shabash_mere_yaar.png',
-      '/assets/stickers/retro_sunglasses.png',
+      '/assets/stickers_v2/cinema_hall_red.png',
+      '/assets/stickers_v2/shabash_mere_yaar.png',
+      '/assets/stickers_v2/retro_sunglasses.png',
     ],
     tags: ['Single Screen', 'Balcony Ticket', 'Interval Samosa', 'Housefull'],
     relatedMemoryIds: ['mem-002', 'mem-014'],
@@ -150,11 +150,11 @@ When the heavy red velvet curtains parted with a mechanical rumble and the openi
 Twelve crimson bangles on each forearm, embedded with mirror chips and golden zari dust. When she rolled round rotis on the marble chakla, they sang in tempo. When she reached up to the high kitchen shelf to grab the hidden jar of mango achaar, they chimed like temple bells.
 
 When we fell asleep on the rooftop charpai under open stars, she would gently brush our hair, the cool glass edges pressing against our temples like blessings.`,
-    image: '/assets/stickers/bangles_stack.png',
+    image: '/assets/stickers_v2/bangles_stack.png',
     stickers: [
-      '/assets/stickers/marigold_twins.png',
-      '/assets/stickers/jutti_shoes.png',
-      '/assets/stickers/lota_brass.png',
+      '/assets/stickers_v2/marigold_twins.png',
+      '/assets/stickers_v2/jutti_shoes.png',
+      '/assets/stickers_v2/lota_brass.png',
     ],
     tags: ['Jaipur Lac', 'Haveli', 'Chhan-Chhan', 'Dadi Ke Nuskhe'],
     relatedMemoryIds: ['mem-007', 'mem-009', 'mem-015'],
@@ -178,11 +178,11 @@ When we fell asleep on the rooftop charpai under open stars, she would gently br
 The green-and-yellow three-wheeled Bajaj RE buzzed like an oversized hornet trapped in a tin can. On the dashboard sat a plastic lotus with an LED that never worked, a portrait of Sherawali Mata flanked by fake marigold garland, and a printed sticker that warned: "Hans Mat Pagli, Pyar Ho Jayega."
 
 Every pothole on Bahadur Shah Zafar Marg sent passengers airborne by three inches. The driver steered with one hand while flicking the manual side-wiper across the windshield with the other. A ride was not transportation—it was an amusement park roller-coaster that cost six rupees.`,
-    image: '/assets/stickers/auto_rickshaw_green.png',
+    image: '/assets/stickers_v2/auto_rickshaw_green.png',
     stickers: [
-      '/assets/stickers/horn_please_truck.png',
-      '/assets/stickers/nimbu_mirchi.png',
-      '/assets/stickers/mast_plaque.png',
+      '/assets/stickers_v2/horn_please_truck.png',
+      '/assets/stickers_v2/nimbu_mirchi.png',
+      '/assets/stickers_v2/mast_plaque.png',
     ],
     tags: ['Bajaj RE', 'Meter Down', 'Delhi Traffic', 'Two Stroke'],
     relatedMemoryIds: ['mem-003', 'mem-011'],
@@ -206,11 +206,11 @@ Every pothole on Bahadur Shah Zafar Marg sent passengers airborne by three inche
 "Poojya Pitaji, charan sparsh. Reached Bombay safely by Paschim Express. The sea in front of Gateway looks like boiling milk during high tide. The tram lines are gone but double-decker buses look like moving red houses. Please send ₹250 by Money Order for hostel mess deposit. Your son, Ramesh."
 
 The postmark is dated 14-OCT-1986, Bombay G.P.O., with wavy cancellation lines running across the Re. 1 elephant stamp. It travelled four days across central India by steam railway mail van.`,
-    image: '/assets/stickers/bombay_postcard.png',
+    image: '/assets/stickers_v2/bombay_postcard.png',
     stickers: [
-      '/assets/stickers/bombay_postmark.png',
-      '/assets/stickers/elephant_red_stamp.png',
-      '/assets/stickers/air_india_ticket.png',
+      '/assets/stickers_v2/bombay_postmark.png',
+      '/assets/stickers_v2/elephant_red_stamp.png',
+      '/assets/stickers_v2/air_india_ticket.png',
     ],
     tags: ['Postcard', 'Dak Ghar', 'Bombay GPO', 'Handwritten Letter'],
     relatedMemoryIds: ['mem-005', 'mem-013'],
@@ -234,11 +234,11 @@ The postmark is dated 14-OCT-1986, Bombay G.P.O., with wavy cancellation lines r
 The paper was massive—twenty-four broadsheet columns printed on ink that rubbed off on your thumbs. Babuji claimed the main front page and editorial; Chacha grabbed the sports column to check Kapil Dev’s county score; children fought fiercely for the colour comic supplement featuring Mandrake the Magician, Phantom, and Bahadur.
 
 Nobody moved from the wicker chairs until the second round of adrak chai was finished and the sun reached the edge of the bougainvillea trellis.`,
-    image: '/assets/stickers/times_of_india.png',
+    image: '/assets/stickers_v2/times_of_india.png',
     stickers: [
-      '/assets/stickers/hindustan_times.png',
-      '/assets/stickers/safety_matches_yellow.png',
-      '/assets/stickers/chai_glass.png',
+      '/assets/stickers_v2/hindustan_times.png',
+      '/assets/stickers_v2/safety_matches_yellow.png',
+      '/assets/stickers_v2/chai_glass.png',
     ],
     tags: ['Sunday Routine', 'Phantom Comic', 'Chai & News', 'Black Ink'],
     relatedMemoryIds: ['mem-001', 'mem-003', 'mem-016'],
@@ -262,11 +262,11 @@ Nobody moved from the wicker chairs until the second round of adrak chai was fin
 One plump yellow lemon, seven fiery green chillies, pierced through their crowns and knotted with ritual accuracy. Tied securely underneath the front suspension horn-cast.
 
 Papa kicked the start lever with a decisive thud. The two-stroke engine let out a cloud of aromatic blue Castrol oil smoke. The front wheel rolled forward, crushing an auspicious coconut on the driveway. Nazar averted. The universe was safe.`,
-    image: '/assets/stickers/nimbu_mirchi.png',
+    image: '/assets/stickers_v2/nimbu_mirchi.png',
     stickers: [
-      '/assets/stickers/evil_eye.png',
-      '/assets/stickers/sun_face_folk.png',
-      '/assets/stickers/lotus_double_pink.png',
+      '/assets/stickers_v2/evil_eye.png',
+      '/assets/stickers_v2/sun_face_folk.png',
+      '/assets/stickers_v2/lotus_double_pink.png',
     ],
     tags: ['Nazar Battu', 'Priya Scooter', 'Nimbu Mirchi', 'Totka'],
     relatedMemoryIds: ['mem-006', 'mem-011'],
@@ -290,11 +290,11 @@ Papa kicked the start lever with a decisive thud. The two-stroke engine let out 
 We dashed to the blue Western Railway catering stall. The vendor reached deep into a chest-freezer filled with crushed ice blocks and pulled out a heavy ribbed glass bottle of Limca.
 
 He hooked the tin crown cap onto the cast iron churchkey opener: ‘TSHHH!’ Condensation immediately ran down the green-embossed glass. That first sip of icy lemon cloudiness stung your throat with carbonated fury and restored the human will to live.`,
-    image: '/assets/stickers/limca_cap.png',
+    image: '/assets/stickers_v2/limca_cap.png',
     stickers: [
-      '/assets/stickers/haldirams_badge.png',
-      '/assets/stickers/good_vibes_only.png',
-      '/assets/stickers/chai_glass.png',
+      '/assets/stickers_v2/haldirams_badge.png',
+      '/assets/stickers_v2/good_vibes_only.png',
+      '/assets/stickers_v2/chai_glass.png',
     ],
     tags: ['Limca Fizz', 'Indian Railways', 'Nagpur Platform', 'Summer Travel'],
     relatedMemoryIds: ['mem-003', 'mem-013'],
@@ -319,11 +319,11 @@ He hooked the tin crown cap onto the cast iron churchkey opener: ‘TSHHH!’ Co
 ‘B U R R A A A H !’
 
 At 2:00 AM outside a roadside dhaba near Murthal, twelve trucks rested with their diesel engines gently idling. Charpais made of woven jute were laid out under 100-watt bare lightbulbs. Thick tandoori rotis with yellow butter melting in pools, hot dal makhani, and the deep bellow of an air horn in the dark distance.`,
-    image: '/assets/stickers/horn_please_truck.png',
+    image: '/assets/stickers_v2/horn_please_truck.png',
     stickers: [
-      '/assets/stickers/auto_rickshaw_green.png',
-      '/assets/stickers/shabash_mere_yaar.png',
-      '/assets/stickers/peacock.png',
+      '/assets/stickers_v2/auto_rickshaw_green.png',
+      '/assets/stickers_v2/shabash_mere_yaar.png',
+      '/assets/stickers_v2/peacock.png',
     ],
     tags: ['Truck Art', 'GT Road', 'Dhaba Culture', 'Horn Please'],
     relatedMemoryIds: ['mem-006', 'mem-012'],
@@ -347,11 +347,11 @@ At 2:00 AM outside a roadside dhaba near Murthal, twelve trucks rested with thei
 The master pressed each tikki down with a flat brass spatula—‘CHHHH!’—letting the crust turn impossibly crisp and crackled.
 
 Transferred swiftly into a bowl made of dried sal leaves (dona), smothered in whipped sweetened yogurt, tangy tamarind sonth, fiery mint-coriander chutney, roasted cumin powder, and wafer-thin slivers of fresh ginger. You ate standing up on one foot, guarding your bowl from hungry cousins.`,
-    image: '/assets/stickers/aloo_tikki_stall.png',
+    image: '/assets/stickers_v2/aloo_tikki_stall.png',
     stickers: [
-      '/assets/stickers/aloo_tikki_plate.png',
-      '/assets/stickers/desi_girl.png',
-      '/assets/stickers/haldirams_badge.png',
+      '/assets/stickers_v2/aloo_tikki_plate.png',
+      '/assets/stickers_v2/desi_girl.png',
+      '/assets/stickers_v2/haldirams_badge.png',
     ],
     tags: ['Street Food', 'Aloo Tikki', 'Dona', 'Desi Ghee'],
     relatedMemoryIds: ['mem-003', 'mem-010'],
@@ -375,11 +375,11 @@ Transferred swiftly into a bowl made of dried sal leaves (dona), smothered in wh
 The boarding pass was an orange-and-cream card with perforated counterfoils. The smiling Maharajah bowed with folded hands in his red sherwani.
 
 Inside the Queen of the Skies Boeing 747: plush crimson carpet, windows framed like Rajasthani jharokhas, air hostesses dressed in crimson Kanjeevaram sarees offering roasted salted cashews from silver-lined foil pouches. Stepping off the mobile staircase onto the tarmac felt like entering another planet.`,
-    image: '/assets/stickers/air_india_ticket.png',
+    image: '/assets/stickers_v2/air_india_ticket.png',
     stickers: [
-      '/assets/stickers/tiger_stamp.png',
-      '/assets/stickers/india_lotus_stamp_blue.png',
-      '/assets/stickers/bombay_postcard.png',
+      '/assets/stickers_v2/tiger_stamp.png',
+      '/assets/stickers_v2/india_lotus_stamp_blue.png',
+      '/assets/stickers_v2/bombay_postcard.png',
     ],
     tags: ['Air India', 'The Maharajah', 'Vintage Aviation', 'Boeing 747'],
     relatedMemoryIds: ['mem-007', 'mem-010'],
@@ -403,11 +403,11 @@ Inside the Queen of the Skies Boeing 747: plush crimson carpet, windows framed l
 Winged eyeliner drawn with kohl that extended towards the temples, a fragrant gajra of fresh jasmine pinned into a bouffant bun, and heavy silver filigree jhumkas that swayed with dramatic fury.
 
 Her painted gaze watched over chai shops, tailor counters, and scooter repair shops for three straight decades without ever aging a single second.`,
-    image: '/assets/stickers/retro_lady.png',
+    image: '/assets/stickers_v2/retro_lady.png',
     stickers: [
-      '/assets/stickers/kiss_lips.png',
-      '/assets/stickers/bas_yahi_zindagi.png',
-      '/assets/stickers/filmi_hai_hum.png',
+      '/assets/stickers_v2/kiss_lips.png',
+      '/assets/stickers_v2/bas_yahi_zindagi.png',
+      '/assets/stickers_v2/filmi_hai_hum.png',
     ],
     tags: ['Calendar Art', 'Bollywood 70s', 'Handpainted Poster', 'Filmi'],
     relatedMemoryIds: ['mem-002', 'mem-004'],
@@ -431,11 +431,11 @@ Her painted gaze watched over chai shops, tailor counters, and scooter repair sh
 Every elder warned: "Put coconut oil inside the heel overnight, or the jutti will bite your ankles by midnight!"
 
 Worn proudly through four hours of energetic bhangra, dhol beats that rattled your ribcage, and showers of fragrant orange marigold petals thrown over the wedding procession. When you finally slipped them off under the dining tent, your feet were red, but your soul was glowing.`,
-    image: '/assets/stickers/jutti_shoes.png',
+    image: '/assets/stickers_v2/jutti_shoes.png',
     stickers: [
-      '/assets/stickers/marigold_twins.png',
-      '/assets/stickers/aao_kabhi_haveli_pe.png',
-      '/assets/stickers/lantern.png',
+      '/assets/stickers_v2/marigold_twins.png',
+      '/assets/stickers_v2/aao_kabhi_haveli_pe.png',
+      '/assets/stickers_v2/lantern.png',
     ],
     tags: ['Amritsari Jutti', 'Tilla Work', 'Desi Wedding', 'Marigold Shower'],
     relatedMemoryIds: ['mem-005', 'mem-009'],
@@ -459,11 +459,11 @@ Worn proudly through four hours of energetic bhangra, dhol beats that rattled yo
 Each drawer pulled out with a thread handle to house a secret treasure: a shiny tamarind seed, two red lucky abrus beans, a bent brass safety pin, an expired bus ticket, and a dead moth’s golden wing.
 
 The side striking strip with red phosphorus had that intoxicating, sharp sulfur fragrance that meant Diwali was only three months away.`,
-    image: '/assets/stickers/safety_matches_yellow.png',
+    image: '/assets/stickers_v2/safety_matches_yellow.png',
     stickers: [
-      '/assets/stickers/safety_matches_elephant.png',
-      '/assets/stickers/elephant_blue.png',
-      '/assets/stickers/lantern.png',
+      '/assets/stickers_v2/safety_matches_elephant.png',
+      '/assets/stickers_v2/elephant_blue.png',
+      '/assets/stickers_v2/lantern.png',
     ],
     tags: ['Matchbox Art', 'Sivakasi', 'Childhood Craft', 'Maida Gond'],
     relatedMemoryIds: ['mem-008', 'mem-009'],

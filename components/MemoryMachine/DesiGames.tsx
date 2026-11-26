@@ -1,6 +1,6 @@
-'use client';
+﻿'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
 import { sound } from '@/lib/soundEngine';
 import TapeScrap from './TapeScrap';
@@ -11,677 +11,672 @@ interface DesiGamesProps {
   onClose?: () => void;
 }
 
-// ----------------------------------------------------
+// ─────────────────────────────────────────────────────────────────────────────
 // TRUMP CARD DATA
-// ----------------------------------------------------
+// ─────────────────────────────────────────────────────────────────────────────
 interface TrumpCard {
   id: string;
   name: string;
   hindiName: string;
   category: string;
   image: string;
-  nostalgia: number; // 0 - 100
-  arreYaar: number; // 0 - 100
-  price1995: number; // In Rupees
-  emotionalWeight: number; // 0 - 100
+  nostalgia: number;
+  arreYaar: number;
+  price1995: number;
+  emotionalWeight: number;
   quote: string;
 }
 
 const TRUMP_DECK: TrumpCard[] = [
-  {
-    id: 'chai',
-    name: 'Cutting Chai & Parle-G',
-    hindiName: 'कड़क कटिंग चाय',
-    category: 'FOOD',
-    image: '/assets/stickers/chai_glass.png',
-    nostalgia: 98,
-    arreYaar: 95,
-    price1995: 3,
-    emotionalWeight: 99,
-    quote: 'Dipped for exactly 1.5 seconds!',
-  },
-  {
-    id: 'radio',
-    name: 'Philips Valve Radio',
-    hindiName: 'फ़िलिप्स रेडियो',
-    category: 'MUSIC',
-    image: '/assets/stickers/philips_radio.png',
-    nostalgia: 95,
-    arreYaar: 92,
-    price1995: 450,
-    emotionalWeight: 96,
-    quote: 'Ameen Sayani at 8 AM sharp.',
-  },
-  {
-    id: 'cassette',
-    name: 'Meri Playlist D-90 Cassette',
-    hindiName: 'मेरी प्लेलिस्ट कैसेट',
-    category: '90s',
-    image: '/assets/stickers/cassette_meri_playlist.png',
-    nostalgia: 99,
-    arreYaar: 97,
-    price1995: 25,
-    emotionalWeight: 98,
-    quote: 'Rewound with Nataraj pencil.',
-  },
-  {
-    id: 'auto',
-    name: 'Bajaj Two-Stroke Auto',
-    hindiName: 'ऑटो रिक्शा (मीटर डाउन)',
-    category: 'EVERYDAY',
-    image: '/assets/stickers/auto_rickshaw_green.png',
-    nostalgia: 92,
-    arreYaar: 100,
-    price1995: 32000,
-    emotionalWeight: 90,
-    quote: 'Meter down! Ring Road rocket.',
-  },
-  {
-    id: 'cinema',
-    name: 'Balcony Cinema Ticket',
-    hindiName: 'चाणक्य टॉकीज़ टिकट',
-    category: 'FILMS',
-    image: '/assets/stickers/cinema_ticket_yellow.png',
-    nostalgia: 94,
-    arreYaar: 89,
-    price1995: 12.5,
-    emotionalWeight: 93,
-    quote: 'Row J Seat 14, samosa interval.',
-  },
-  {
-    id: 'bangles',
-    name: 'Dadi’s Lac Bangles',
-    hindiName: 'लाख की खनकती चूड़ियाँ',
-    category: 'OBJECTS',
-    image: '/assets/stickers/bangles_stack.png',
-    nostalgia: 97,
-    arreYaar: 91,
-    price1995: 60,
-    emotionalWeight: 100,
-    quote: 'Chhan-chhan tracking through haveli.',
-  },
-  {
-    id: 'truck',
-    name: 'Horn Please Tata Truck',
-    hindiName: 'हॉर्न प्लीज ट्रक',
-    category: 'HIGHWAY',
-    image: '/assets/stickers/horn_please_truck.png',
-    nostalgia: 93,
-    arreYaar: 98,
-    price1995: 350000,
-    emotionalWeight: 94,
-    quote: 'B U R R A A H at 2 AM dhaba.',
-  },
-  {
-    id: 'airindia',
-    name: 'Air India Boeing 747',
-    hindiName: 'महाराजा की उड़ान',
-    category: 'TRAVEL',
-    image: '/assets/stickers/air_india_ticket.png',
-    nostalgia: 91,
-    arreYaar: 88,
-    price1995: 1850,
-    emotionalWeight: 92,
-    quote: 'Roasted cashews & red velvet.',
-  },
-  {
-    id: 'tikki',
-    name: 'Crispy Aloo Tikki Cart',
-    hindiName: 'गरमा-गरम आलू टिक्की',
-    category: 'FOOD',
-    image: '/assets/stickers/aloo_tikki_stall.png',
-    nostalgia: 96,
-    arreYaar: 94,
-    price1995: 8,
-    emotionalWeight: 95,
-    quote: 'Sizzling on giant convex tawa.',
-  },
-  {
-    id: 'limca',
-    name: 'Chilled Limca Bottle',
-    hindiName: 'ठंडी लिम्का की बोतल',
-    category: 'FOOD',
-    image: '/assets/stickers/limca_cap.png',
-    nostalgia: 90,
-    arreYaar: 87,
-    price1995: 5,
-    emotionalWeight: 89,
-    quote: 'TSHHH hiss on burning platform.',
-  },
+  { id: 'chai', name: 'Cutting Chai & Parle-G', hindiName: 'कड़क कटिंग चाय', category: 'FOOD', image: '/assets/stickers_v2/chai_glass.png', nostalgia: 98, arreYaar: 95, price1995: 3, emotionalWeight: 99, quote: 'Dipped for exactly 1.5 seconds!' },
+  { id: 'radio', name: 'Philips Valve Radio', hindiName: 'फ़िलिप्स रेडियो', category: 'MUSIC', image: '/assets/stickers_v2/philips_radio.png', nostalgia: 95, arreYaar: 92, price1995: 2200, emotionalWeight: 90, quote: 'Antenna on the roof, reception still bad.' },
+  { id: 'cassette', name: 'Meri Playlist Cassette', hindiName: 'मेरी प्लेलिस्ट', category: 'MUSIC', image: '/assets/stickers_v2/cassette_meri_playlist.png', nostalgia: 97, arreYaar: 98, price1995: 40, emotionalWeight: 97, quote: 'Pencil in the hole, rewind manually.' },
+  { id: 'auto', name: 'Green Auto Rickshaw', hindiName: 'ऑटो रिक्शा', category: 'TRANSPORT', image: '/assets/stickers_v2/auto_rickshaw_green.png', nostalgia: 88, arreYaar: 90, price1995: 8, emotionalWeight: 78, quote: 'Meter down. Speed up. Horn always.' },
+  { id: 'limca', name: 'Limca Bottle Cap', hindiName: 'लिम्का', category: 'FOOD', image: '/assets/stickers_v2/limca_cap.png', nostalgia: 94, arreYaar: 88, price1995: 7, emotionalWeight: 85, quote: 'Chilled in a bucket of ice. Pure bliss.' },
+  { id: 'nimbu', name: 'Nimbu Mirchi', hindiName: 'नींबू मिर्ची', category: 'CULTURE', image: '/assets/stickers_v2/nimbu_mirchi.png', nostalgia: 92, arreYaar: 96, price1995: 5, emotionalWeight: 88, quote: 'Nazar mat lagao!' },
+  { id: 'bangles', name: 'Churi Stack', hindiName: 'रंगीली चूड़ियाँ', category: 'FASHION', image: '/assets/stickers_v2/bangles_stack.png', nostalgia: 89, arreYaar: 82, price1995: 12, emotionalWeight: 86, quote: 'Glass bangles on wedding day.' },
+  { id: 'jutti', name: 'Punjabi Jutti', hindiName: 'पंजाबी जूती', category: 'FASHION', image: '/assets/stickers_v2/jutti_shoes.png', nostalgia: 82, arreYaar: 78, price1995: 180, emotionalWeight: 79, quote: 'Embroidered with a mother\'s love.' },
+  { id: 'peacock', name: 'Peacock', hindiName: 'मोर', category: 'CULTURE', image: '/assets/stickers_v2/peacock.png', nostalgia: 80, arreYaar: 75, price1995: 0, emotionalWeight: 92, quote: 'Monsoon dance. Pure India.' },
+  { id: 'matches', name: 'Elephant Safety Matches', hindiName: 'हाथी माचिस', category: 'OBJ', image: '/assets/stickers_v2/safety_matches_elephant.png', nostalgia: 91, arreYaar: 89, price1995: 2, emotionalWeight: 84, quote: 'Strike on the side. One matchstick = 10 attempts.' },
 ];
 
-// ----------------------------------------------------
-// RAJA MANTRI CHOR SIPAHI TYPES
-// ----------------------------------------------------
-type Role = 'RAJA' | 'MANTRI' | 'CHOR' | 'SIPAHI';
-interface Chit {
-  id: number;
-  role: Role;
-  points: number;
-  isOpened: boolean;
-  playerName: string;
+// ─────────────────────────────────────────────────────────────────────────────
+// ANTAKSHARI DATA
+// ─────────────────────────────────────────────────────────────────────────────
+interface Song {
+  film: string;
+  year: number;
+  letter: string;
+  firstLine: string;
+  options: string[];
+  answer: string;
+  sticker: string;
 }
 
-export default function DesiGames({ onClose }: DesiGamesProps) {
-  const [activeGame, setActiveGame] = useState<'trump' | 'chits'>('trump');
+const ANTAKSHARI_ROUNDS: Song[] = [
+  { film: 'Dilwale Dulhania Le Jayenge', year: 1995, letter: 'T', firstLine: '♩ Tujhe dekha toh yeh jaana sanam...', options: ['Kuch Kuch Hota Hai', 'Dilwale Dulhania Le Jayenge', 'Hum Aapke Hain Koun', 'Dil To Pagal Hai'], answer: 'Dilwale Dulhania Le Jayenge', sticker: '/assets/stickers_v2/cassette_meri_playlist.png' },
+  { film: 'Kuch Kuch Hota Hai', year: 1998, letter: 'K', firstLine: '♩ Kuch kuch hota hai, Rahul...', options: ['Mohabbatein', 'Kuch Kuch Hota Hai', 'Kabhi Khushi Kabhie Gham', 'Dil Dhadakne Do'], answer: 'Kuch Kuch Hota Hai', sticker: '/assets/stickers_v2/vinyl_record_mood.png' },
+  { film: 'Dil Se', year: 1998, letter: 'D', firstLine: '♩ Chaiyya chaiyya chaiyya chaiyya...', options: ['Satya', 'Dil Se', 'Ram Gopal Varma Ki Aag', 'Roja'], answer: 'Dil Se', sticker: '/assets/stickers_v2/filmi_hai_hum.png' },
+  { film: 'Kabhi Khushi Kabhie Gham', year: 2001, letter: 'K', firstLine: '♩ You are my soniya, if you leave me...', options: ['Kal Ho Naa Ho', 'Kabhi Khushi Kabhie Gham', 'Devdas', 'Mohabbatein'], answer: 'Kabhi Khushi Kabhie Gham', sticker: '/assets/stickers_v2/dil_mila_cassette.png' },
+  { film: 'Lagaan', year: 2001, letter: 'C', firstLine: '♩ Chale chalo, chale chalo, chale chalo...', options: ['Lagaan', 'Gadar', 'Swades', 'Border'], answer: 'Lagaan', sticker: '/assets/stickers_v2/india_lotus_stamp_green.png' },
+  { film: 'Kal Ho Naa Ho', year: 2003, letter: 'P', firstLine: '♩ Pretty woman, walking down the street...', options: ['Kal Ho Naa Ho', 'Main Hoon Na', 'Rang De Basanti', 'Dil Chahta Hai'], answer: 'Kal Ho Naa Ho', sticker: '/assets/stickers_v2/dil_se_heart.png' },
+];
 
-  // --- TRUMP CARDS STATE ---
-  const [playerHand, setPlayerHand] = useState<TrumpCard[]>(() => TRUMP_DECK.slice(0, 5));
-  const [aiHand, setAiHand] = useState<TrumpCard[]>(() => TRUMP_DECK.slice(5, 10));
-  const [playerScore, setPlayerScore] = useState(0);
-  const [aiScore, setAiScore] = useState(0);
-  const [selectedStat, setSelectedStat] = useState<keyof Pick<TrumpCard, 'nostalgia' | 'arreYaar' | 'price1995' | 'emotionalWeight'> | null>(null);
-  const [roundResult, setRoundResult] = useState<string | null>(null);
-  const [isRevealed, setIsRevealed] = useState(false);
+// ─────────────────────────────────────────────────────────────────────────────
+// 90s PRICE IS RIGHT DATA
+// ─────────────────────────────────────────────────────────────────────────────
+interface PriceItem {
+  name: string;
+  hindiName: string;
+  sticker: string;
+  actual1995: number;
+  unit: string;
+  hint: string;
+  minVal: number;
+  maxVal: number;
+  step: number;
+}
 
-  // --- RAJA MANTRI CHOR SIPAHI STATE ---
-  const [chits, setChits] = useState<Chit[]>([
-    { id: 1, role: 'RAJA', points: 1000, isOpened: false, playerName: 'You' },
-    { id: 2, role: 'MANTRI', points: 800, isOpened: false, playerName: 'Chintu' },
-    { id: 3, role: 'SIPAHI', points: 500, isOpened: false, playerName: 'Pinky' },
-    { id: 4, role: 'CHOR', points: 0, isOpened: false, playerName: 'Bablu' },
-  ]);
-  const [userRole, setUserRole] = useState<Role | null>(null);
-  const [mantriGuess, setMantriGuess] = useState<number | null>(null);
-  const [chitMessage, setChitMessage] = useState('Pick a folded chit from the table!');
-  const [totalChitScore, setTotalChitScore] = useState(0);
+const PRICE_ITEMS: PriceItem[] = [
+  { name: 'Cutting Chai', hindiName: 'कटिंग चाय', sticker: '/assets/stickers_v2/cutting_chai_tall.png', actual1995: 3, unit: '₹', hint: 'Roadside tapri, 1995', minVal: 1, maxVal: 20, step: 1 },
+  { name: 'Limca Bottle', hindiName: 'लिम्का', sticker: '/assets/stickers_v2/limca_cap.png', actual1995: 7, unit: '₹', hint: 'Glass returnable bottle', minVal: 2, maxVal: 30, step: 1 },
+  { name: 'Cassette (HMV)', hindiName: 'कैसेट', sticker: '/assets/stickers_v2/cassette_meri_playlist.png', actual1995: 40, unit: '₹', hint: 'Original, not duplicate', minVal: 10, maxVal: 100, step: 5 },
+  { name: 'Parle-G Biscuit', hindiName: 'पारले-जी', sticker: '/assets/stickers_v2/chai_glass.png', actual1995: 4, unit: '₹', hint: 'Original small packet', minVal: 1, maxVal: 20, step: 1 },
+  { name: 'Cinema Ticket', hindiName: 'सिनेमा टिकट', sticker: '/assets/stickers_v2/cinema_ticket_yellow.png', actual1995: 35, unit: '₹', hint: 'Balcony seat, single screen', minVal: 5, maxVal: 100, step: 5 },
+  { name: 'Safety Matches', hindiName: 'माचिस', sticker: '/assets/stickers_v2/safety_matches_elephant.png', actual1995: 1, unit: '₹', hint: 'Box of 50 matchsticks', minVal: 0, maxVal: 10, step: 1 },
+  { name: 'Philips Radio', hindiName: 'रेडियो', sticker: '/assets/stickers_v2/philips_radio.png', actual1995: 2200, unit: '₹', hint: 'Good quality FM set', minVal: 500, maxVal: 5000, step: 100 },
+  { name: 'Nimbu Mirchi', hindiName: 'नींबू मिर्ची', sticker: '/assets/stickers_v2/nimbu_mirchi.png', actual1995: 5, unit: '₹', hint: 'Fresh from the bazar', minVal: 1, maxVal: 20, step: 1 },
+];
 
-  // --------------------------------------------------------------------------
-  // TRUMP CARD HANDLERS
-  // --------------------------------------------------------------------------
-  const currentCard = playerHand[0];
-  const aiCard = aiHand[0];
+// ─────────────────────────────────────────────────────────────────────────────
+// STICKER PAIRS (Memory Match) — uses extracted stickers
+// ─────────────────────────────────────────────────────────────────────────────
+const MATCH_STICKERS = [
+  { id: 'chai', src: '/assets/stickers_v2/chai_glass.png', label: 'Chai' },
+  { id: 'radio', src: '/assets/stickers_v2/philips_radio.png', label: 'Radio' },
+  { id: 'cassette', src: '/assets/stickers_v2/cassette_meri_playlist.png', label: 'Cassette' },
+  { id: 'auto', src: '/assets/stickers_v2/auto_rickshaw_green.png', label: 'Auto' },
+  { id: 'nimbu', src: '/assets/stickers_v2/nimbu_mirchi.png', label: 'Nimbu' },
+  { id: 'peacock', src: '/assets/stickers_v2/peacock.png', label: 'Mor' },
+  { id: 'jutti', src: '/assets/stickers_v2/jutti_shoes.png', label: 'Jutti' },
+  { id: 'lotus', src: '/assets/stickers_v2/lotus_double_pink.png', label: 'Kamal' },
+];
 
-  const handleStatSelect = (stat: keyof Pick<TrumpCard, 'nostalgia' | 'arreYaar' | 'price1995' | 'emotionalWeight'>) => {
-    if (isRevealed || !currentCard || !aiCard) return;
+function shuffleArray<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GAME 1: TRUMP CARDS
+// ─────────────────────────────────────────────────────────────────────────────
+function TrumpCards() {
+  const [deck, setDeck] = useState<TrumpCard[]>(shuffleArray(TRUMP_DECK));
+  const [cpuDeck, setCpuDeck] = useState<TrumpCard[]>(shuffleArray(TRUMP_DECK));
+  const [playerCard, setPlayerCard] = useState<TrumpCard>(deck[0]);
+  const [cpuCard, setCpuCard] = useState<TrumpCard | null>(null);
+  const [selectedStat, setSelectedStat] = useState<keyof TrumpCard | null>(null);
+  const [result, setResult] = useState<'win' | 'lose' | 'draw' | null>(null);
+  const [score, setScore] = useState({ player: 0, chachaji: 0 });
+  const [reveal, setReveal] = useState(false);
+  const [gameOver, setGameOver] = useState(false);
+
+  const handlePickStat = (stat: keyof TrumpCard) => {
+    if (selectedStat || gameOver) return;
+    const cpu = cpuDeck[0];
+    setCpuCard(cpu);
     setSelectedStat(stat);
-    setIsRevealed(true);
-    sound.playPaper();
-
-    const pVal = currentCard[stat];
-    const aVal = aiCard[stat];
+    setReveal(true);
 
     setTimeout(() => {
-      if (pVal > aVal) {
-        sound.playHorn();
-        setPlayerScore((s) => s + 1);
-        setRoundResult(`SHABASH! Your ${currentCard.name} beats Chachaji's ${aiCard.name}! (+1 Point)`);
-        confetti({ particleCount: 30, spread: 60, origin: { y: 0.7 } });
-      } else if (pVal < aVal) {
-        sound.playStamp();
-        setAiScore((s) => s + 1);
-        setRoundResult(`ARRE YAAR! Chachaji's ${aiCard.name} was stronger!`);
-      } else {
-        setRoundResult('TIE! Dono barabar nikle.');
-      }
-    }, 600);
+      const pVal = playerCard[stat] as number;
+      const cVal = cpu[stat] as number;
+      let r: 'win' | 'lose' | 'draw' = 'draw';
+      if (pVal > cVal) { r = 'win'; setScore(s => ({ ...s, player: s.player + 1 })); confetti({ particleCount: 60, spread: 60, colors: ['#f29b24', '#a51d25', '#f4c542'] }); }
+      else if (pVal < cVal) { r = 'lose'; setScore(s => ({ ...s, chachaji: s.chachaji + 1 })); }
+      setResult(r);
+    }, 800);
   };
 
-  const handleNextTrumpRound = () => {
-    sound.playPaper();
-    setIsRevealed(false);
+  const nextRound = () => {
+    const newDeck = deck.length > 1 ? deck.slice(1) : shuffleArray(TRUMP_DECK);
+    const newCpu = cpuDeck.length > 1 ? cpuDeck.slice(1) : shuffleArray(TRUMP_DECK);
+    setDeck(newDeck);
+    setCpuDeck(newCpu);
+    setPlayerCard(newDeck[0]);
+    setCpuCard(null);
     setSelectedStat(null);
-    setRoundResult(null);
-
-    // Rotate cards
-    if (playerHand.length > 1) {
-      setPlayerHand((prev) => [...prev.slice(1), prev[0]]);
-      setAiHand((prev) => [...prev.slice(1), prev[0]]);
-    } else {
-      // Re-deal
-      setPlayerHand(TRUMP_DECK.slice(0, 5).sort(() => Math.random() - 0.5));
-      setAiHand(TRUMP_DECK.slice(5, 10).sort(() => Math.random() - 0.5));
-    }
+    setResult(null);
+    setReveal(false);
+    if (score.player >= 5 || score.chachaji >= 5) setGameOver(true);
   };
 
-  // --------------------------------------------------------------------------
-  // RAJA MANTRI CHOR SIPAHI HANDLERS
-  // --------------------------------------------------------------------------
-  const shuffleChits = () => {
-    sound.playPaper();
-    const roles: Role[] = ['RAJA', 'MANTRI', 'SIPAHI', 'CHOR'];
-    roles.sort(() => Math.random() - 0.5);
+  const statLabel: Record<string, string> = { nostalgia: '🕰️ Nostalgia', arreYaar: '😂 Arre Yaar!', price1995: '💰 Price 1995 ₹', emotionalWeight: '❤️ Dil Weight' };
+  const statKeys = ['nostalgia', 'arreYaar', 'price1995', 'emotionalWeight'] as const;
 
-    const players = ['You', 'Chintu (Neighbour)', 'Pinky (Cousin)', 'Bablu (School Friend)'];
-    const newChits: Chit[] = roles.map((role, idx) => ({
-      id: idx + 1,
-      role,
-      points: role === 'RAJA' ? 1000 : role === 'MANTRI' ? 800 : role === 'SIPAHI' ? 500 : 0,
-      isOpened: false,
-      playerName: players[idx],
-    }));
-
-    setChits(newChits);
-    setUserRole(null);
-    setMantriGuess(null);
-    setChitMessage('Chits shuffled! Pick one folded chit to reveal your destiny.');
-  };
-
-  const openUserChit = (chit: Chit) => {
-    if (userRole !== null) return;
-    sound.playPaper();
-    setUserRole(chit.role);
-
-    setChits((prev) =>
-      prev.map((c) => (c.id === chit.id ? { ...c, isOpened: true } : c))
-    );
-
-    if (chit.role === 'RAJA') {
-      sound.playHorn();
-      setChitMessage('👑 RAJA SAHAB! Aap 1000 points ke haqdaar hain!');
-      setTotalChitScore((s) => s + 1000);
-      revealAllChits();
-    } else if (chit.role === 'SIPAHI') {
-      sound.playStamp();
-      setChitMessage('⚔️ SIPAHI! Aapko 500 points milte hain. Raja Sahab ki hifazat karo!');
-      setTotalChitScore((s) => s + 500);
-      revealAllChits();
-    } else if (chit.role === 'CHOR') {
-      sound.playStamp();
-      setChitMessage('🦹 CHOR! Shh... chup raho, Mantri ji ko pata na chale!');
-      revealAllChits();
-    } else if (chit.role === 'MANTRI') {
-      sound.playBangles();
-      setChitMessage('📜 MANTRI JI: "Mera dil kaanp raha hai!" Guess who is the CHOR among the other 3!');
-    }
-  };
-
-  const handleMantriGuessChor = (targetChit: Chit) => {
-    if (userRole !== 'MANTRI' || mantriGuess !== null) return;
-    setMantriGuess(targetChit.id);
-
-    revealAllChits();
-
-    if (targetChit.role === 'CHOR') {
-      sound.playHorn();
-      setChitMessage(`🎉 SAHI PEHCHANA! ${targetChit.playerName} is the CHOR! Mantri keeps 800 Points!`);
-      setTotalChitScore((s) => s + 800);
-      confetti({ particleCount: 40, spread: 70, origin: { y: 0.6 } });
-    } else {
-      sound.playStamp();
-      setChitMessage(`❌ GALAT JAWAB! ${targetChit.playerName} was innocent! The real Chor stole your 800 Points!`);
-    }
-  };
-
-  const revealAllChits = () => {
-    setChits((prev) => prev.map((c) => ({ ...c, isOpened: true })));
-  };
+  if (gameOver) return (
+    <div className="text-center py-12 space-y-4">
+      <div className="text-5xl">{score.player >= 5 ? '🏆' : '😭'}</div>
+      <div className="font-bebas text-4xl text-[#a51d25]">{score.player >= 5 ? 'JEET GAYE YAAR!' : 'CHACHAJI NE HARAAYA'}</div>
+      <div className="font-kalam text-xl">{score.player} — {score.chachaji}</div>
+      <button onClick={() => { setScore({ player: 0, chachaji: 0 }); setGameOver(false); setDeck(shuffleArray(TRUMP_DECK)); setCpuDeck(shuffleArray(TRUMP_DECK)); setPlayerCard(shuffleArray(TRUMP_DECK)[0]); setResult(null); setReveal(false); setSelectedStat(null); setCpuCard(null); }}
+        className="bg-[#a51d25] text-white font-bebas text-2xl px-8 py-3 rounded border-4 border-[#171512] hover:bg-[#d52c32] transition-colors">
+        DOBARA KHELO
+      </button>
+    </div>
+  );
 
   return (
-    <div className="relative w-full max-w-5xl mx-auto mt-10 mb-14 p-4 sm:p-8 bg-[#f5e5c2] border-4 border-[#3a1d0d] rounded-2xl shadow-paper-heavy select-none text-[#171512]">
-      <TapeScrap className="-top-4 left-8" width="w-24" height="h-6" angle={-8} />
-      <TapeScrap className="-top-4 right-8" width="w-24" height="h-6" angle={8} />
+    <div className="space-y-4">
+      <div className="flex justify-between items-center font-typewriter text-sm bg-[#171512] text-[#f4c542] px-4 py-2 rounded">
+        <span>YOU: {score.player}</span>
+        <span className="font-bebas text-lg">CHACHAJI KA SCORE: {score.chachaji}</span>
+        <span>First to 5 wins!</span>
+      </div>
 
-      {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b-3 border-[#3a1d0d]/30">
-        <div>
-          <div className="flex items-center gap-2">
-            <RubberStamp text="DESI GULLY ARCADE" color="sindoor" size="sm" rotation={-3} />
-            <h2 className="font-bebas text-3xl md:text-4xl text-[#a51d25] tracking-wider leading-none">
-              DESI KHEL (देसी खेल का कमरा)
-            </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Player Card */}
+        <div className="bg-[#f5e5c2] border-4 border-[#171512] rounded-lg p-4 shadow-paper-heavy rotate-[-1deg]">
+          <div className="font-bebas text-xs text-[#a51d25] mb-1">YOUR CARD</div>
+          <div className="flex gap-4">
+            <div className="relative w-24 h-24 flex-shrink-0">
+              <Image src={playerCard.image} alt={playerCard.name} fill className="object-contain drop-shadow-lg" />
+            </div>
+            <div className="flex-1">
+              <div className="font-rozha text-lg leading-tight">{playerCard.name}</div>
+              <div className="font-kalam text-[#a51d25] text-sm">{playerCard.hindiName}</div>
+              <div className="font-typewriter text-xs text-[#171512]/60 mt-1">{playerCard.category}</div>
+            </div>
           </div>
-          <p className="font-kalam text-xs sm:text-sm text-[#171512]/80 mt-1 font-bold">
-            Real 90s School Break Games — Trump Cards & Raja Mantri Chor Sipahi
-          </p>
+          <div className="mt-4 space-y-2">
+            {statKeys.map(k => (
+              <button key={k} onClick={() => handlePickStat(k)}
+                disabled={!!selectedStat}
+                className={`w-full flex justify-between items-center px-3 py-2 border-2 rounded font-typewriter text-sm transition-all
+                  ${selectedStat === k ? 'bg-[#a51d25] text-white border-[#a51d25]' : 'bg-white border-[#171512]/30 hover:border-[#a51d25] hover:bg-[#a51d25]/10 disabled:opacity-60 disabled:cursor-not-allowed'}`}>
+                <span>{statLabel[k]}</span>
+                <span className="font-bebas text-lg">{k === 'price1995' ? `₹${playerCard[k]}` : playerCard[k]}</span>
+              </button>
+            ))}
+          </div>
+          <div className="font-kalam text-xs text-[#171512]/60 mt-3 italic">"{playerCard.quote}"</div>
         </div>
 
-        {/* Game Switcher Tabs */}
-        <div className="flex items-center gap-2">
-          <div className="flex bg-[#eeece5] p-1 border-2 border-[#171512] rounded">
-            <button
-              onClick={() => {
-                sound.playPaper();
-                setActiveGame('trump');
-              }}
-              className={`px-3 py-1 font-bebas text-xs sm:text-sm transition-all cursor-pointer ${
-                activeGame === 'trump'
-                  ? 'bg-[#d52c32] text-[#faf7ee] shadow-sm'
-                  : 'text-[#171512] hover:bg-[#faf7ee]'
-              }`}
-            >
-              🃏 90s TRUMP CARDS
-            </button>
-            <button
-              onClick={() => {
-                sound.playPaper();
-                setActiveGame('chits');
-              }}
-              className={`px-3 py-1 font-bebas text-xs sm:text-sm transition-all cursor-pointer ${
-                activeGame === 'chits'
-                  ? 'bg-[#d52c32] text-[#faf7ee] shadow-sm'
-                  : 'text-[#171512] hover:bg-[#faf7ee]'
-              }`}
-            >
-              👑 RAJA MANTRI CHOR SIPAHI
-            </button>
-          </div>
-
-          {onClose && (
-            <button
-              onClick={() => {
-                sound.playLatch();
-                onClose();
-              }}
-              className="px-3 py-1 font-bebas text-xs sm:text-sm bg-[#171512] text-[#faf7ee] rounded hover:bg-[#a51d25] transition-colors cursor-pointer"
-            >
-              ✕ BAND KARO
-            </button>
+        {/* CPU Card */}
+        <div className={`border-4 border-[#171512] rounded-lg p-4 shadow-paper-heavy rotate-[1deg] transition-all duration-500 ${reveal ? 'bg-[#f5e5c2]' : 'bg-[#263d68]'}`}>
+          <div className="font-bebas text-xs text-[#f29b24] mb-1">CHACHAJI KA CARD</div>
+          {!reveal ? (
+            <div className="h-48 flex items-center justify-center">
+              <div className="text-white font-bebas text-2xl text-center opacity-60">CARD CHUPAAYA HAI<br />🃏</div>
+            </div>
+          ) : cpuCard && (
+            <>
+              <div className="flex gap-4">
+                <div className="relative w-24 h-24 flex-shrink-0">
+                  <Image src={cpuCard.image} alt={cpuCard.name} fill className="object-contain drop-shadow-lg" />
+                </div>
+                <div className="flex-1">
+                  <div className="font-rozha text-lg leading-tight">{cpuCard.name}</div>
+                  <div className="font-kalam text-[#a51d25] text-sm">{cpuCard.hindiName}</div>
+                  <div className="font-typewriter text-xs text-[#171512]/60 mt-1">{cpuCard.category}</div>
+                </div>
+              </div>
+              <div className="mt-4 space-y-2">
+                {statKeys.map(k => (
+                  <div key={k} className={`w-full flex justify-between items-center px-3 py-2 border-2 rounded font-typewriter text-sm
+                    ${selectedStat === k ? (result === 'win' ? 'bg-[#477044] text-white border-[#477044]' : result === 'lose' ? 'bg-[#a51d25] text-white border-[#a51d25]' : 'bg-[#263d68] text-white border-[#263d68]') : 'bg-white border-[#171512]/30'}`}>
+                    <span>{statLabel[k]}</span>
+                    <span className="font-bebas text-lg">{k === 'price1995' ? `₹${cpuCard[k]}` : cpuCard[k]}</span>
+                  </div>
+                ))}
+              </div>
+            </>
           )}
         </div>
       </div>
 
-      {/* ========================================================================= */}
-      {/* GAME 1: 90s DESI TRUMP CARDS BATTLE */}
-      {/* ========================================================================= */}
-      {activeGame === 'trump' && (
-        <div className="mt-6 flex flex-col items-center">
-          {/* Scoreboard */}
-          <div className="flex items-center justify-between w-full max-w-xl bg-[#faf7ee] px-4 py-2 border-2 border-[#171512] rounded-lg shadow-sm mb-6">
-            <div className="text-left">
-              <span className="font-bebas text-xs text-[#a51d25] tracking-wider block">
-                YOU (AAP)
-              </span>
-              <span className="font-bebas text-2xl text-[#171512] font-bold">
-                {playerScore} WINS
-              </span>
-            </div>
-
-            <div className="text-center px-3 py-1 bg-[#eeece5] rounded border border-[#171512]/30">
-              <span className="font-kalam text-xs text-[#171512] font-bold block">
-                मुकाबला (VERSUS)
-              </span>
-              <span className="font-typewriter text-[10px] text-[#171512]/70">
-                Pick highest stat!
-              </span>
-            </div>
-
-            <div className="text-right">
-              <span className="font-bebas text-xs text-[#176a78] tracking-wider block">
-                CHACHAJI (MACHINE)
-              </span>
-              <span className="font-bebas text-2xl text-[#171512] font-bold">
-                {aiScore} WINS
-              </span>
-            </div>
-          </div>
-
-          {/* Cards Arena (Player Card vs Chachaji Card) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-3xl items-start justify-items-center">
-            {/* --- PLAYER CARD --- */}
-            <div className="relative bg-[#faf7ee] border-3 border-[#171512] rounded-xl p-4 shadow-paper max-w-xs w-full flex flex-col justify-between -rotate-1">
-              <TapeScrap className="-top-3 left-4" width="w-16" height="h-5" angle={-4} />
-
-              <div>
-                <div className="flex items-center justify-between pb-1 border-b border-dashed border-[#171512]/30">
-                  <span className="font-bebas text-xs tracking-wider text-[#a51d25]">
-                    YOUR CARD • YOUR TURN
-                  </span>
-                  <RubberStamp text={currentCard.category} color="sindoor" size="sm" rotation={2} />
-                </div>
-
-                <div className="relative w-full h-36 flex items-center justify-center p-2 bg-[#f4f1e6] rounded border border-[#171512]/20 my-2">
-                  <Image
-                    src={currentCard.image}
-                    alt={currentCard.name}
-                    width={110}
-                    height={110}
-                    className="object-contain drop-shadow-md"
-                    unoptimized
-                  />
-                </div>
-
-                <h3 className="font-rozha text-lg text-[#171512] line-clamp-1">
-                  {currentCard.name}
-                </h3>
-                <p className="font-kalam text-xs text-[#a51d25] font-bold line-clamp-1 -mt-0.5">
-                  {currentCard.quote}
-                </p>
-              </div>
-
-              {/* Stat Selection Buttons */}
-              <div className="mt-3 space-y-1.5 pt-2 border-t border-dashed border-[#171512]/30">
-                <button
-                  onClick={() => handleStatSelect('nostalgia')}
-                  disabled={isRevealed}
-                  className={`w-full px-2.5 py-1.5 rounded text-xs font-bebas tracking-wide flex items-center justify-between border-2 transition-all cursor-pointer ${
-                    selectedStat === 'nostalgia'
-                      ? 'bg-[#f29b24] text-[#171512] border-[#171512]'
-                      : 'bg-[#eeece5] hover:bg-[#f4c542] text-[#171512] border-[#171512]/30'
-                  }`}
-                >
-                  <span>NOSTALGIA POWER:</span>
-                  <span className="text-sm font-bold">{currentCard.nostalgia} / 100</span>
-                </button>
-
-                <button
-                  onClick={() => handleStatSelect('arreYaar')}
-                  disabled={isRevealed}
-                  className={`w-full px-2.5 py-1.5 rounded text-xs font-bebas tracking-wide flex items-center justify-between border-2 transition-all cursor-pointer ${
-                    selectedStat === 'arreYaar'
-                      ? 'bg-[#f29b24] text-[#171512] border-[#171512]'
-                      : 'bg-[#eeece5] hover:bg-[#f4c542] text-[#171512] border-[#171512]/30'
-                  }`}
-                >
-                  <span>ARRE YAAR LEVEL:</span>
-                  <span className="text-sm font-bold">{currentCard.arreYaar} / 100</span>
-                </button>
-
-                <button
-                  onClick={() => handleStatSelect('price1995')}
-                  disabled={isRevealed}
-                  className={`w-full px-2.5 py-1.5 rounded text-xs font-bebas tracking-wide flex items-center justify-between border-2 transition-all cursor-pointer ${
-                    selectedStat === 'price1995'
-                      ? 'bg-[#f29b24] text-[#171512] border-[#171512]'
-                      : 'bg-[#eeece5] hover:bg-[#f4c542] text-[#171512] border-[#171512]/30'
-                  }`}
-                >
-                  <span>PRICE IN 1995:</span>
-                  <span className="text-sm font-bold">₹{currentCard.price1995}</span>
-                </button>
-
-                <button
-                  onClick={() => handleStatSelect('emotionalWeight')}
-                  disabled={isRevealed}
-                  className={`w-full px-2.5 py-1.5 rounded text-xs font-bebas tracking-wide flex items-center justify-between border-2 transition-all cursor-pointer ${
-                    selectedStat === 'emotionalWeight'
-                      ? 'bg-[#f29b24] text-[#171512] border-[#171512]'
-                      : 'bg-[#eeece5] hover:bg-[#f4c542] text-[#171512] border-[#171512]/30'
-                  }`}
-                >
-                  <span>EMOTIONAL WEIGHT:</span>
-                  <span className="text-sm font-bold">{currentCard.emotionalWeight} / 100</span>
-                </button>
-              </div>
-            </div>
-
-            {/* --- CHACHAJI / AI CARD --- */}
-            <div className="relative bg-[#faf7ee] border-3 border-[#171512] rounded-xl p-4 shadow-paper max-w-xs w-full flex flex-col justify-between rotate-1">
-              <TapeScrap className="-top-3 right-4" width="w-16" height="h-5" angle={5} />
-
-              <div>
-                <div className="flex items-center justify-between pb-1 border-b border-dashed border-[#171512]/30">
-                  <span className="font-bebas text-xs tracking-wider text-[#176a78]">
-                    CHACHAJI’S CARD
-                  </span>
-                  <RubberStamp
-                    text={isRevealed ? aiCard.category : 'SECRET'}
-                    color="deepblue"
-                    size="sm"
-                    rotation={-2}
-                  />
-                </div>
-
-                {isRevealed ? (
-                  <>
-                    <div className="relative w-full h-36 flex items-center justify-center p-2 bg-[#f4f1e6] rounded border border-[#171512]/20 my-2 animate-fadeIn">
-                      <Image
-                        src={aiCard.image}
-                        alt={aiCard.name}
-                        width={110}
-                        height={110}
-                        className="object-contain drop-shadow-md"
-                        unoptimized
-                      />
-                    </div>
-
-                    <h3 className="font-rozha text-lg text-[#171512] line-clamp-1">
-                      {aiCard.name}
-                    </h3>
-                    <p className="font-kalam text-xs text-[#176a78] font-bold line-clamp-1 -mt-0.5">
-                      {aiCard.quote}
-                    </p>
-
-                    <div className="mt-3 space-y-1.5 pt-2 border-t border-dashed border-[#171512]/30 text-xs font-bebas">
-                      <div className={`p-1.5 rounded flex justify-between border ${selectedStat === 'nostalgia' ? 'bg-[#f29b24] font-bold' : 'bg-[#eeece5]'}`}>
-                        <span>NOSTALGIA POWER:</span>
-                        <span>{aiCard.nostalgia} / 100</span>
-                      </div>
-                      <div className={`p-1.5 rounded flex justify-between border ${selectedStat === 'arreYaar' ? 'bg-[#f29b24] font-bold' : 'bg-[#eeece5]'}`}>
-                        <span>ARRE YAAR LEVEL:</span>
-                        <span>{aiCard.arreYaar} / 100</span>
-                      </div>
-                      <div className={`p-1.5 rounded flex justify-between border ${selectedStat === 'price1995' ? 'bg-[#f29b24] font-bold' : 'bg-[#eeece5]'}`}>
-                        <span>PRICE IN 1995:</span>
-                        <span>₹{aiCard.price1995}</span>
-                      </div>
-                      <div className={`p-1.5 rounded flex justify-between border ${selectedStat === 'emotionalWeight' ? 'bg-[#f29b24] font-bold' : 'bg-[#eeece5]'}`}>
-                        <span>EMOTIONAL WEIGHT:</span>
-                        <span>{aiCard.emotionalWeight} / 100</span>
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <div className="h-64 flex flex-col items-center justify-center border-2 border-dashed border-[#171512]/30 rounded-lg p-6 my-2 bg-[#eeece5]">
-                    <span className="text-4xl mb-2">🎴</span>
-                    <span className="font-bebas text-base text-[#171512]">CARD FACE DOWN</span>
-                    <p className="font-kalam text-xs text-[#171512]/70 text-center mt-1">
-                      Select any stat on your card to force Chachaji to reveal!
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Round Result & Next Round Button */}
-          {roundResult && (
-            <div className="mt-6 flex flex-col items-center animate-fadeIn">
-              <div className="px-6 py-2.5 bg-[#faf7ee] border-3 border-[#171512] rounded-lg shadow-paper font-kalam text-base sm:text-lg font-bold text-[#a51d25] text-center max-w-lg">
-                {roundResult}
-              </div>
-
-              <button
-                onClick={handleNextTrumpRound}
-                className="mt-3 px-6 py-2 bg-[#f29b24] hover:bg-[#f4c542] text-[#171512] border-2 border-[#171512] rounded font-bebas text-lg tracking-wider shadow-paper hover:scale-105 active:scale-95 transition-all cursor-pointer"
-              >
-                AGLA ROUND (NEXT CARD) →
-              </button>
-            </div>
-          )}
+      {result && (
+        <div className={`text-center p-4 rounded border-4 border-[#171512] font-bebas text-3xl
+          ${result === 'win' ? 'bg-[#477044] text-white' : result === 'lose' ? 'bg-[#a51d25] text-white' : 'bg-[#263d68] text-white'}`}>
+          {result === 'win' ? '🏆 JEET GAYE! SHABASH!' : result === 'lose' ? '😭 CHACHAJI JEETA' : '🤝 BARABAR — DRAW!'}
+          <button onClick={nextRound} className="ml-6 text-lg bg-white/20 border-2 border-white/60 px-4 py-1 rounded hover:bg-white/30 transition-colors">
+            AGLE ROUND →
+          </button>
         </div>
       )}
+    </div>
+  );
+}
 
-      {/* ========================================================================= */}
-      {/* GAME 2: RAJA MANTRI CHOR SIPAHI (FOLDED PAPER CHITS) */}
-      {/* ========================================================================= */}
-      {activeGame === 'chits' && (
-        <div className="mt-6 flex flex-col items-center">
-          {/* Instructions & Score */}
-          <div className="w-full max-w-xl bg-[#faf7ee] p-3 border-2 border-[#171512] rounded-lg shadow-sm text-center mb-6">
-            <span className="font-bebas text-sm tracking-wider text-[#a51d25] block">
-              TOTAL KHAZANA SCORE: {totalChitScore} PTS
-            </span>
-            <p className="font-kalam text-base font-bold text-[#171512] mt-0.5">
-              {chitMessage}
-            </p>
-            <button
-              onClick={shuffleChits}
-              className="mt-2 px-3 py-1 bg-[#eeece5] hover:bg-[#f5e5c2] border border-[#171512] rounded font-bebas text-xs tracking-wider transition-all cursor-pointer"
-            >
-              🔄 SHUFFLE & RE-DEAL CHITS (पर्चियाँ दोबारा फेंको)
+// ─────────────────────────────────────────────────────────────────────────────
+// GAME 2: ANTAKSHARI — Guess the Bollywood Film
+// ─────────────────────────────────────────────────────────────────────────────
+function Antakshari() {
+  const [rounds] = useState(() => shuffleArray(ANTAKSHARI_ROUNDS));
+  const [current, setCurrent] = useState(0);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const [options, setOptions] = useState<string[]>([]);
+
+  useEffect(() => {
+    setOptions(shuffleArray(rounds[current].options));
+    setSelected(null);
+    setShowHint(false);
+  }, [current, rounds]);
+
+  const handleAnswer = (opt: string) => {
+    if (selected) return;
+    setSelected(opt);
+    if (opt === rounds[current].answer) {
+      setScore(s => s + 1);
+      confetti({ particleCount: 40, spread: 50, colors: ['#f29b24', '#a51d25'] });
+    }
+    setTimeout(() => {
+      if (current + 1 >= rounds.length) setDone(true);
+      else setCurrent(c => c + 1);
+    }, 1800);
+  };
+
+  if (done) return (
+    <div className="text-center py-12 space-y-4">
+      <div className="text-6xl">{score >= 5 ? '🎶' : score >= 3 ? '🎵' : '📻'}</div>
+      <div className="font-bebas text-4xl text-[#a51d25]">ANTAKSHARI KHATAM!</div>
+      <div className="font-rozha text-2xl">{score} / {rounds.length} SAHI</div>
+      <div className="font-kalam text-xl text-[#477044]">{score === rounds.length ? 'Poora Bollywood Yaad Hai!' : score >= 4 ? 'Ekdum Filmi!' : 'Thoda Aur Gaao...'}</div>
+      <button onClick={() => { setCurrent(0); setScore(0); setDone(false); }} className="bg-[#a51d25] text-white font-bebas text-2xl px-8 py-3 rounded border-4 border-[#171512] hover:bg-[#d52c32] transition-colors">
+        DOBARA GAAO
+      </button>
+    </div>
+  );
+
+  const song = rounds[current];
+
+  return (
+    <div className="space-y-6 max-w-2xl mx-auto">
+      <div className="flex justify-between font-typewriter text-sm bg-[#171512] text-[#f4c542] px-4 py-2 rounded">
+        <span>ROUND {current + 1} / {rounds.length}</span>
+        <span>SCORE: {score}</span>
+        <span>LETTER: {song.letter}</span>
+      </div>
+
+      <div className="bg-[#263d68] text-white rounded-lg border-4 border-[#171512] p-6 shadow-paper-heavy rotate-[-0.5deg]">
+        <div className="flex gap-4 items-start">
+          <div className="relative w-20 h-20 flex-shrink-0">
+            <Image src={song.sticker} alt="song sticker" fill className="object-contain drop-shadow-lg" />
+          </div>
+          <div className="flex-1">
+            <div className="font-bebas text-xs text-[#f29b24] mb-2">IS GAANE KI FILM BATAO</div>
+            <div className="font-rozha text-2xl leading-snug">{song.firstLine}</div>
+            <div className="font-typewriter text-xs text-white/60 mt-2">{song.year} • Letter: {song.letter}</div>
+          </div>
+        </div>
+        {!showHint && (
+          <button onClick={() => setShowHint(true)} className="mt-4 text-xs font-typewriter text-white/50 underline hover:text-white/80">
+            hint chahiye?
+          </button>
+        )}
+        {showHint && <div className="mt-3 font-kalam text-[#f29b24] text-sm">💡 Yeh song {song.year} mein aaya tha...</div>}
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        {options.map(opt => (
+          <button key={opt} onClick={() => handleAnswer(opt)} disabled={!!selected}
+            className={`p-4 border-4 rounded-lg font-kalam text-lg text-left transition-all duration-300
+              ${selected
+                ? opt === song.answer ? 'bg-[#477044] text-white border-[#477044]'
+                  : opt === selected ? 'bg-[#a51d25] text-white border-[#a51d25]'
+                    : 'bg-[#f5e5c2] border-[#171512]/30 opacity-50'
+                : 'bg-[#f5e5c2] border-[#171512] hover:bg-[#f29b24] hover:border-[#a51d25] hover:scale-105 active:scale-95'}`}>
+            {opt}
+          </button>
+        ))}
+      </div>
+
+      {selected && (
+        <div className={`text-center font-bebas text-2xl p-3 rounded border-4 border-[#171512] ${selected === song.answer ? 'bg-[#477044] text-white' : 'bg-[#a51d25] text-white'}`}>
+          {selected === song.answer ? '🎶 BILKUL SAHI! WAAH WAAH!' : `❌ NAHIN — ${song.answer}`}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GAME 3: 90s PRICE IS RIGHT — Guess the 1995 price with a slider
+// ─────────────────────────────────────────────────────────────────────────────
+function PriceIsRight() {
+  const [items] = useState(() => shuffleArray(PRICE_ITEMS));
+  const [current, setCurrent] = useState(0);
+  const [guess, setGuess] = useState(0);
+  const [submitted, setSubmitted] = useState(false);
+  const [score, setScore] = useState(0);
+  const [totalRounds] = useState(6);
+  const [done, setDone] = useState(false);
+
+  const item = items[current];
+
+  useEffect(() => {
+    setGuess(Math.floor((item.minVal + item.maxVal) / 2));
+    setSubmitted(false);
+  }, [current, item.minVal, item.maxVal]);
+
+  const handleSubmit = () => {
+    if (submitted) return;
+    setSubmitted(true);
+    const diff = Math.abs(guess - item.actual1995);
+    const tolerance = item.actual1995 * 0.25 || 1;
+    if (diff <= tolerance) {
+      setScore(s => s + 1);
+      confetti({ particleCount: 80, spread: 70, colors: ['#f29b24', '#a51d25', '#477044'] });
+    }
+  };
+
+  const nextItem = () => {
+    if (current + 1 >= totalRounds) setDone(true);
+    else setCurrent(c => c + 1);
+  };
+
+  const accuracy = item.actual1995 > 0 ? Math.max(0, 100 - Math.round((Math.abs(guess - item.actual1995) / item.actual1995) * 100)) : 100;
+
+  if (done) return (
+    <div className="text-center py-12 space-y-4">
+      <div className="text-6xl">{score >= 5 ? '💰' : score >= 3 ? '🛒' : '😅'}</div>
+      <div className="font-bebas text-4xl text-[#a51d25]">MARKET KHATAM!</div>
+      <div className="font-rozha text-2xl">{score} / {totalRounds} SAHI PRICE</div>
+      <div className="font-kalam text-xl">{score === totalRounds ? '90s ka raja! Sab yaad hai!' : score >= 4 ? 'Ek dum desi economist!' : 'Thoda aur bazaar jao...'}</div>
+      <button onClick={() => { setCurrent(0); setScore(0); setDone(false); }} className="bg-[#a51d25] text-white font-bebas text-2xl px-8 py-3 rounded border-4 border-[#171512] hover:bg-[#d52c32] transition-colors">
+        PHIR SE BARGAIN KARO
+      </button>
+    </div>
+  );
+
+  return (
+    <div className="space-y-6 max-w-xl mx-auto">
+      <div className="flex justify-between font-typewriter text-sm bg-[#171512] text-[#f4c542] px-4 py-2 rounded">
+        <span>ITEM {current + 1} / {totalRounds}</span>
+        <span className="font-bebas">90s BAZAAR PRICE GAME</span>
+        <span>SCORE: {score}</span>
+      </div>
+
+      <div className="bg-[#f5e5c2] border-4 border-[#171512] rounded-lg p-6 shadow-paper-heavy text-center rotate-[0.5deg]">
+        <div className="relative w-32 h-32 mx-auto mb-4">
+          <Image src={item.sticker} alt={item.name} fill className="object-contain drop-shadow-xl" />
+        </div>
+        <div className="font-rozha text-2xl">{item.name}</div>
+        <div className="font-kalam text-[#a51d25]">{item.hindiName}</div>
+        <div className="font-typewriter text-xs text-[#171512]/60 mt-1">{item.hint}</div>
+      </div>
+
+      <div className="bg-white border-4 border-[#171512] rounded-lg p-6 shadow-paper">
+        <div className="font-bebas text-lg text-center mb-4">1995 MEIN KITNE RUPAYE THA?</div>
+        <div className="text-center font-rozha text-5xl text-[#a51d25] mb-4">
+          {item.unit}{guess}
+        </div>
+        <input type="range" min={item.minVal} max={item.maxVal} step={item.step}
+          value={guess} onChange={e => !submitted && setGuess(Number(e.target.value))}
+          disabled={submitted}
+          className="w-full h-3 rounded-lg appearance-none cursor-pointer bg-[#f29b24] accent-[#a51d25] disabled:opacity-60" />
+        <div className="flex justify-between font-typewriter text-xs text-[#171512]/50 mt-1">
+          <span>{item.unit}{item.minVal}</span>
+          <span>{item.unit}{item.maxVal}</span>
+        </div>
+
+        {!submitted ? (
+          <button onClick={handleSubmit}
+            className="mt-4 w-full bg-[#a51d25] text-white font-bebas text-2xl py-3 rounded border-4 border-[#171512] hover:bg-[#d52c32] transition-colors active:scale-95">
+            YAHI HAI MERA JAWAB! ₹{guess}
+          </button>
+        ) : (
+          <div className={`mt-4 p-4 rounded border-4 border-[#171512] text-center ${accuracy >= 75 ? 'bg-[#477044] text-white' : 'bg-[#a51d25] text-white'}`}>
+            <div className="font-bebas text-2xl">{accuracy >= 75 ? `🎯 BILKUL SAHI! ${accuracy}% accurate!` : `😅 ACTUAL PRICE: ${item.unit}${item.actual1995}`}</div>
+            <div className="font-kalam text-sm mt-1">Tumhara guess: {item.unit}{guess} • Farak: {item.unit}{Math.abs(guess - item.actual1995)}</div>
+            <button onClick={nextItem} className="mt-3 bg-white/20 border-2 border-white/60 font-bebas text-lg px-6 py-2 rounded hover:bg-white/30 transition-colors">
+              AGLE ITEM →
             </button>
           </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
-          {/* 4 Folded Chits on the Table */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-3xl justify-items-center my-4">
-            {chits.map((chit) => (
-              <div
-                key={chit.id}
-                onClick={() => {
-                  if (!chit.isOpened && userRole === null) {
-                    openUserChit(chit);
-                  } else if (userRole === 'MANTRI' && mantriGuess === null && !chit.isOpened) {
-                    handleMantriGuessChor(chit);
-                  }
-                }}
-                className={`relative w-36 h-44 p-3 rounded-lg border-3 border-[#171512] shadow-paper flex flex-col items-center justify-between text-center transition-all cursor-pointer ${
-                  chit.isOpened
-                    ? chit.role === 'RAJA'
-                      ? 'bg-[#f4c542] rotate-1'
-                      : chit.role === 'MANTRI'
-                      ? 'bg-[#f5e5c2] -rotate-1'
-                      : chit.role === 'SIPAHI'
-                      ? 'bg-[#eeece5] rotate-2'
-                      : 'bg-[#d94c73] -rotate-2'
-                    : 'bg-[#faf7ee] hover:scale-105 hover:-translate-y-1'
-                }`}
-              >
-                <TapeScrap className="-top-2" width="w-12" height="h-4" angle={-3} />
+// ─────────────────────────────────────────────────────────────────────────────
+// GAME 4: STICKER MEMORY MATCH (card flip pairs)
+// ─────────────────────────────────────────────────────────────────────────────
+interface MatchCard {
+  uid: string;
+  stickerId: string;
+  src: string;
+  label: string;
+  flipped: boolean;
+  matched: boolean;
+}
 
-                {chit.isOpened ? (
-                  <>
-                    <span className="font-typewriter text-[9px] text-[#171512]/60 uppercase">
-                      {chit.playerName}
-                    </span>
-                    <div className="text-3xl my-1">
-                      {chit.role === 'RAJA' && '👑'}
-                      {chit.role === 'MANTRI' && '📜'}
-                      {chit.role === 'SIPAHI' && '⚔️'}
-                      {chit.role === 'CHOR' && '🦹'}
-                    </div>
-                    <span className="font-bebas text-xl text-[#171512] leading-none">
-                      {chit.role}
-                    </span>
-                    <span className="font-bebas text-xs text-[#a51d25] font-bold">
-                      {chit.points} PTS
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="font-typewriter text-[10px] text-[#171512]/70 uppercase">
-                      {chit.playerName}
-                    </span>
-                    <div className="my-auto">
-                      <span className="text-3xl">✉️</span>
-                      <span className="font-kalam text-xs text-[#a51d25] font-bold block mt-1">
-                        {userRole === 'MANTRI' ? 'IS THIS CHOR?' : 'FOLDED CHIT'}
-                      </span>
-                    </div>
-                    <span className="font-typewriter text-[9px] text-[#171512]/60">
-                      {userRole === 'MANTRI' ? 'Click to Guess' : 'Click to Open'}
-                    </span>
-                  </>
-                )}
+function StickerMemoryMatch() {
+  const buildDeck = useCallback((): MatchCard[] => {
+    const pairs = MATCH_STICKERS.slice(0, 6);
+    const cards = pairs.flatMap(s => [
+      { uid: `${s.id}-a`, stickerId: s.id, src: s.src, label: s.label, flipped: false, matched: false },
+      { uid: `${s.id}-b`, stickerId: s.id, src: s.src, label: s.label, flipped: false, matched: false },
+    ]);
+    return shuffleArray(cards);
+  }, []);
+
+  const [cards, setCards] = useState<MatchCard[]>(buildDeck);
+  const [flipped, setFlipped] = useState<string[]>([]);
+  const [moves, setMoves] = useState(0);
+  const [won, setWon] = useState(false);
+  const [isChecking, setIsChecking] = useState(false);
+  const [startTime] = useState(Date.now());
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    if (won) return;
+    const t = setInterval(() => setElapsed(Math.floor((Date.now() - startTime) / 1000)), 500);
+    return () => clearInterval(t);
+  }, [won, startTime]);
+
+  const handleFlip = (uid: string) => {
+    if (isChecking || won) return;
+    const card = cards.find(c => c.uid === uid);
+    if (!card || card.flipped || card.matched) return;
+    if (flipped.includes(uid)) return;
+
+    const newFlipped = [...flipped, uid];
+    setCards(prev => prev.map(c => c.uid === uid ? { ...c, flipped: true } : c));
+    setFlipped(newFlipped);
+
+    if (newFlipped.length === 2) {
+      setIsChecking(true);
+      setMoves(m => m + 1);
+      const [a, b] = newFlipped;
+      const cardA = cards.find(c => c.uid === a)!;
+      const cardB = { ...card };
+
+      setTimeout(() => {
+        if (cardA.stickerId === cardB.stickerId) {
+          setCards(prev => prev.map(c => newFlipped.includes(c.uid) ? { ...c, matched: true } : c));
+          setFlipped([]);
+          setIsChecking(false);
+          // Check win
+          setCards(prev => {
+            const allMatched = prev.every(c => c.matched || newFlipped.includes(c.uid));
+            if (allMatched) { setWon(true); confetti({ particleCount: 120, spread: 90, colors: ['#f29b24', '#a51d25', '#f4c542', '#477044'] }); }
+            return prev;
+          });
+        } else {
+          setCards(prev => prev.map(c => newFlipped.includes(c.uid) ? { ...c, flipped: false } : c));
+          setFlipped([]);
+          setIsChecking(false);
+        }
+      }, 900);
+    }
+  };
+
+  if (won) return (
+    <div className="text-center py-12 space-y-4">
+      <div className="text-6xl">🎊</div>
+      <div className="font-bebas text-4xl text-[#a51d25]">MEMORY MATCH JEETA!</div>
+      <div className="font-rozha text-2xl">{moves} MOVES • {elapsed}s</div>
+      <div className="font-kalam text-xl">{moves <= 8 ? 'Bhai, tere paas desi photographic memory hai!' : moves <= 14 ? 'Ek dum sahi — bahut acha!' : 'Chalo koi baat nahin, yaadein toh milaayi!'}</div>
+      <button onClick={() => { setCards(buildDeck()); setFlipped([]); setMoves(0); setWon(false); setIsChecking(false); }}
+        className="bg-[#a51d25] text-white font-bebas text-2xl px-8 py-3 rounded border-4 border-[#171512] hover:bg-[#d52c32] transition-colors">
+        DOBARA KHELNA HAI
+      </button>
+    </div>
+  );
+
+  return (
+    <div className="space-y-4">
+      <div className="flex justify-between font-typewriter text-sm bg-[#171512] text-[#f4c542] px-4 py-2 rounded">
+        <span>MOVES: {moves}</span>
+        <span className="font-bebas">STICKER YAAD KARO</span>
+        <span>TIME: {elapsed}s</span>
+      </div>
+      <div className="grid grid-cols-4 gap-3 max-w-lg mx-auto">
+        {cards.map(card => (
+          <button key={card.uid} onClick={() => handleFlip(card.uid)}
+            className={`aspect-square rounded-lg border-4 transition-all duration-300 relative overflow-hidden select-none
+              ${card.matched ? 'border-[#477044] bg-[#477044]/20' : card.flipped ? 'border-[#a51d25] bg-[#f5e5c2]' : 'border-[#171512] bg-[#263d68] hover:bg-[#263d68]/80 hover:scale-105'}
+              ${isChecking && !card.flipped && !card.matched ? 'cursor-not-allowed' : 'cursor-pointer'}`}>
+            {card.flipped || card.matched ? (
+              <div className="w-full h-full p-2 flex items-center justify-center">
+                <div className="relative w-full h-full">
+                  <Image src={card.src} alt={card.label} fill className="object-contain drop-shadow-sm" />
+                </div>
               </div>
+            ) : (
+              <div className="w-full h-full flex items-center justify-center">
+                <span className="text-2xl opacity-40">🎴</span>
+              </div>
+            )}
+          </button>
+        ))}
+      </div>
+      <div className="text-center font-kalam text-sm text-[#171512]/60">
+        {cards.filter(c => c.matched).length / 2} / {MATCH_STICKERS.slice(0, 6).length} pairs matched
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// MAIN DesiGames container — Game selector hub
+// ─────────────────────────────────────────────────────────────────────────────
+type GameId = 'trump' | 'antakshari' | 'price' | 'match' | null;
+
+interface GameDef {
+  id: GameId;
+  emoji: string;
+  title: string;
+  hindi: string;
+  desc: string;
+  badge: string;
+  color: string;
+  borderColor: string;
+  rotate: string;
+}
+
+const GAMES: GameDef[] = [
+  { id: 'trump', emoji: '🃏', title: 'SUPER TRUMP CARDS', hindi: 'सुपर तस्वीर पत्ते', desc: 'Pick a stat! Beat Chachaji\'s card!', badge: '2 PLAYERS', color: 'bg-[#d52c32]', borderColor: 'border-[#a51d25]', rotate: 'rotate-[-2deg]' },
+  { id: 'antakshari', emoji: '🎶', title: 'ANTAKSHARI', hindi: 'अंताक्षरी', desc: 'Guess the Bollywood film from a song line!', badge: 'FILMI', color: 'bg-[#263d68]', borderColor: 'border-[#171512]', rotate: 'rotate-[1.5deg]' },
+  { id: 'price', emoji: '💰', title: '90s BAZAAR', hindi: 'नब्बे के दशक का बाज़ार', desc: 'Guess the real 1995 price of desi items!', badge: 'CLASSIC', color: 'bg-[#477044]', borderColor: 'border-[#171512]', rotate: 'rotate-[-1deg]' },
+  { id: 'match', emoji: '🎴', title: 'STICKER YAADAASHT', hindi: 'स्टिकर याददाश्त', desc: 'Flip sticker cards and find matching pairs!', badge: 'MEMORY', color: 'bg-[#68466d]', borderColor: 'border-[#171512]', rotate: 'rotate-[2deg]' },
+];
+
+export default function DesiGames({ onClose }: DesiGamesProps) {
+  const [activeGame, setActiveGame] = useState<GameId>(null);
+
+  const currentGame = GAMES.find(g => g.id === activeGame);
+
+  return (
+    <div className="relative w-full max-w-5xl mx-auto px-4 py-6">
+      {/* Header */}
+      <div className="relative mb-8 flex flex-col items-center">
+        <div className="relative -mb-4 z-10">
+          <TapeScrap width="w-24" height="h-6" angle={-4} opacity={0.85} />
+        </div>
+        <div className="bg-[#f5e5c2] border-4 border-[#171512] px-8 py-3 shadow-paper-heavy rotate-[-1deg] z-20 relative">
+          <div className="font-bebas text-4xl md:text-5xl text-[#a51d25] tracking-wider">
+            🎮 DESI KHEL GHAR
+          </div>
+          <div className="font-kalam text-center text-[#171512]/70 text-sm">Yaar ke ghar pe khele jaane wale khel</div>
+        </div>
+        <div className="absolute top-2 right-4 z-30">
+          <RubberStamp text="PLAY" color="peacock" size="sm" rotation={12} />
+        </div>
+      </div>
+
+      {/* Game selector grid */}
+      {!activeGame && (
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            {GAMES.map(game => (
+              <button key={game.id} onClick={() => setActiveGame(game.id)}
+                className={`group ${game.color} ${game.borderColor} ${game.rotate} border-4 rounded-lg p-6 shadow-paper-heavy text-left
+                  transition-all duration-200 hover:scale-105 hover:rotate-0 active:scale-95`}>
+                <div className="flex items-start gap-4">
+                  <div className="text-4xl">{game.emoji}</div>
+                  <div className="flex-1">
+                    <div className="font-bebas text-2xl text-white leading-tight">{game.title}</div>
+                    <div className="font-kalam text-white/80 text-sm">{game.hindi}</div>
+                    <div className="font-typewriter text-white/70 text-xs mt-2">{game.desc}</div>
+                  </div>
+                </div>
+                <div className="mt-3 inline-block bg-white/20 border border-white/40 px-2 py-0.5 font-typewriter text-white text-xs rounded">
+                  {game.badge}
+                </div>
+                <div className="mt-2 text-right text-white/60 font-bebas text-sm group-hover:text-white transition-colors">
+                  KHELNA HAI →
+                </div>
+              </button>
             ))}
           </div>
 
-          {/* Points Table Explainer */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-bebas tracking-wide">
-            <span className="px-2.5 py-1 bg-[#f4c542] border border-[#171512] rounded">
-              👑 RAJA: 1000 PTS
-            </span>
-            <span className="px-2.5 py-1 bg-[#f5e5c2] border border-[#171512] rounded">
-              📜 MANTRI: 800 PTS
-            </span>
-            <span className="px-2.5 py-1 bg-[#eeece5] border border-[#171512] rounded">
-              ⚔️ SIPAHI: 500 PTS
-            </span>
-            <span className="px-2.5 py-1 bg-[#d94c73] text-[#faf7ee] border border-[#171512] rounded">
-              🦹 CHOR: 0 PTS
-            </span>
+          {/* Decorative stickers around the game hub */}
+          <div className="absolute top-20 right-0 w-16 h-16 opacity-80 rotate-[15deg] pointer-events-none hidden md:block">
+            <Image src="/assets/stickers_v2/good_vibes_only.png" alt="" fill className="object-contain drop-shadow-md" />
           </div>
+          <div className="absolute bottom-0 left-2 w-12 h-12 opacity-70 rotate-[-12deg] pointer-events-none hidden md:block">
+            <Image src="/assets/stickers_v2/shabash_mere_yaar.png" alt="" fill className="object-contain drop-shadow-md" />
+          </div>
+        </>
+      )}
+
+      {/* Active game panel */}
+      {activeGame && currentGame && (
+        <div className="w-full">
+          <div className="flex items-center gap-4 mb-6">
+            <button onClick={() => setActiveGame(null)}
+              className="bg-[#171512] text-[#f4c542] font-bebas text-sm px-4 py-2 rounded border-2 border-[#171512] hover:bg-[#a51d25] transition-colors">
+              ← GAMES MENU
+            </button>
+            <div className="flex-1">
+              <span className={`inline-block ${currentGame.color} text-white font-bebas text-lg px-4 py-1 rounded border-2 border-[#171512] rotate-[-1deg]`}>
+                {currentGame.emoji} {currentGame.title}
+              </span>
+            </div>
+          </div>
+
+          {activeGame === 'trump' && <TrumpCards />}
+          {activeGame === 'antakshari' && <Antakshari />}
+          {activeGame === 'price' && <PriceIsRight />}
+          {activeGame === 'match' && <StickerMemoryMatch />}
+        </div>
+      )}
+
+      {/* Back button */}
+      {onClose && (
+        <div className="mt-10 flex justify-center">
+          <button onClick={onClose} className="font-typewriter text-xs text-[#171512]/50 underline hover:text-[#a51d25]">
+            ← MACHINE PAR WAPAS JAO
+          </button>
         </div>
       )}
     </div>

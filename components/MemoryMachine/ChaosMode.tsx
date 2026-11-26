@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
@@ -81,7 +81,7 @@ export default function ChaosMode({
       >
         <div className="relative w-44 h-44 drop-shadow-2xl">
           <Image
-            src="/assets/stickers/auto_rickshaw_green.png"
+            src="/assets/stickers_v2/auto_rickshaw_green.png"
             alt="Zooming Auto Rickshaw"
             width={180}
             height={180}
@@ -98,7 +98,7 @@ export default function ChaosMode({
       {/* Floating Animated Stickers Across the Screen */}
       <div className="absolute top-12 left-10 animate-bounce duration-700">
         <Image
-          src="/assets/stickers/marigold_twins.png"
+          src="/assets/stickers_v2/marigold_twins.png"
           alt="Floating Marigold"
           width={90}
           height={90}
@@ -109,7 +109,7 @@ export default function ChaosMode({
 
       <div className="absolute top-28 right-16 animate-bounce duration-1000">
         <Image
-          src="/assets/stickers/bangles_stack.png"
+          src="/assets/stickers_v2/bangles_stack.png"
           alt="Floating Bangles"
           width={95}
           height={95}
@@ -120,7 +120,7 @@ export default function ChaosMode({
 
       <div className="absolute bottom-32 left-1/4 animate-bounce duration-500">
         <Image
-          src="/assets/stickers/dil_se_heart.png"
+          src="/assets/stickers_v2/dil_se_heart.png"
           alt="Floating Dil Se"
           width={80}
           height={80}
@@ -131,7 +131,7 @@ export default function ChaosMode({
 
       <div className="absolute top-1/3 right-1/4 animate-bounce duration-800">
         <Image
-          src="/assets/stickers/chai_hindi_badge.png"
+          src="/assets/stickers_v2/chai_hindi_badge.png"
           alt="Floating Chai"
           width={90}
           height={90}
@@ -142,7 +142,7 @@ export default function ChaosMode({
 
       <div className="absolute bottom-40 right-10 animate-pulse duration-700">
         <Image
-          src="/assets/stickers/horn_please_truck.png"
+          src="/assets/stickers_v2/horn_please_truck.png"
           alt="Floating Truck"
           width={110}
           height={110}

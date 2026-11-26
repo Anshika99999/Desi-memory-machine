@@ -68,7 +68,7 @@ export default function RootLayout({
       lang="en"
       className={`${rozhaOne.variable} ${yatraOne.variable} ${bebasNeue.variable} ${kalam.variable} ${specialElite.variable} h-full select-none`}
     >
-      <body className="min-h-full bg-[#eeece5] text-[#171512] antialiased overflow-x-hidden relative selection:bg-[#f29b24] selection:text-[#171512]">
+      <body className="min-h-full bg-[#FFDF4D] text-[#242039] antialiased overflow-x-hidden relative selection:bg-[#E83E8C] selection:text-white">
         {children}
       </body>
     </html>

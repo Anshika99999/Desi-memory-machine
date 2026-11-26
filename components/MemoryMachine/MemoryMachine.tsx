@@ -11,6 +11,7 @@ import StickerPackViewer from './StickerPackViewer';
 import ChaosMode from './ChaosMode';
 import CustomCursor from './CustomCursor';
 import BollywoodWalkman from './BollywoodWalkman';
+import MandalaBackground from './MandalaBackground';
 import { Memory, MEMORIES } from '@/data/memories';
 import { sound } from '@/lib/soundEngine';
 
@@ -51,7 +52,10 @@ export default function MemoryMachine() {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-[#eeece5] text-[#171512] font-sans pb-24 paper-grain">
+    <div className="relative min-h-screen w-full bg-[#FFDF4D] text-[#242039] font-sans pb-24">
+      {/* Rotating Indian mandala layer — fixed, behind everything */}
+      <MandalaBackground />
+
       {/* Custom Desi Cursor */}
       <CustomCursor />
 
@@ -162,8 +166,8 @@ export default function MemoryMachine() {
       </main>
 
       {/* Tabletop Footnotes & Copyright Stamp */}
-      <footer className="mt-16 text-center text-[#171512]/60 select-none pb-8">
-        <div className="inline-block px-4 py-1 border-t-2 border-b-2 border-dashed border-[#171512]/30 font-typewriter text-xs">
+      <footer className="mt-16 text-center select-none pb-8" style={{ color: 'rgba(36,32,57,0.55)' }}>
+        <div className="inline-block px-4 py-1 border-t-2 border-b-2 border-dashed font-typewriter text-xs" style={{ borderColor: 'rgba(36,32,57,0.25)' }}>
           DESI MEMORY MACHINE™ • BOMBAY — DELHI — BENARAS • ALL RIGHTS PRESERVED IN STEEL GODREJ TRUNK
         </div>
       </footer>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Image from 'next/image';
@@ -13,6 +13,7 @@ interface MachineHeroProps {
   onOpenStickerPack: () => void;
   onPullRandom: () => void;
   onReleaseChaos: () => void;
+  onOpenGames: () => void;
 }
 
 export default function MachineHero({
@@ -20,6 +21,7 @@ export default function MachineHero({
   onOpenStickerPack,
   onPullRandom,
   onReleaseChaos,
+  onOpenGames,
 }: MachineHeroProps) {
   // Map specific memories to hero table placement
   const memRadio = MEMORIES.find((m) => m.id === 'mem-001')!;
@@ -117,7 +119,7 @@ export default function MachineHero({
 
           <button
             onClick={onOpenStickerPack}
-            className="group px-4 py-2 bg-[#eeece5] hover:bg-[#faf7ee] text-[#171512] border-2 border-[#171512] rounded font-bebas text-lg tracking-wider shadow-paper hover:shadow-paper-heavy transition-all hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
+            className="group px-4 py-2 bg-[#faf7ee] hover:bg-white text-[#171512] border-2 border-[#171512] rounded font-bebas text-lg tracking-wider shadow-paper hover:shadow-paper-heavy transition-all hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
           >
             <span className="text-xl group-hover:scale-125 transition-transform">🏷️</span>
             <span>VIEW STICKER PACK</span>
@@ -177,7 +179,7 @@ export default function MachineHero({
               {/* Overlapping Limca Cap Sticker */}
               <div className="absolute -bottom-4 -right-4 z-20">
                 <Sticker
-                  src="/assets/stickers/limca_cap.png"
+                  src="/assets/stickers_v2/limca_cap.png"
                   alt="Limca Bottle Cap"
                   width={64}
                   height={64}
@@ -239,7 +241,7 @@ export default function MachineHero({
             {/* Overlapping Red Cinema Hall Ticket */}
             <div className="mt-2 flex items-center gap-2">
               <Sticker
-                src="/assets/stickers/cinema_hall_red.png"
+                src="/assets/stickers_v2/cinema_hall_red.png"
                 alt="Cinema Hall Admit One"
                 width={56}
                 height={56}
@@ -298,7 +300,7 @@ export default function MachineHero({
               {/* Hanging Nimbu Mirchi Charm */}
               <div className="absolute -top-4 -right-6 z-20">
                 <Sticker
-                  src="/assets/stickers/nimbu_mirchi.png"
+                  src="/assets/stickers_v2/nimbu_mirchi.png"
                   alt="Nimbu Mirchi Protective Charm"
                   width={55}
                   height={110}
@@ -324,7 +326,7 @@ export default function MachineHero({
             {/* Sizzling Aloo Tikki Plate Sticker */}
             <div className="absolute -bottom-2 -left-4 z-20">
               <Sticker
-                src="/assets/stickers/aloo_tikki_plate.png"
+                src="/assets/stickers_v2/aloo_tikki_plate.png"
                 alt="Aloo Tikki Plate"
                 width={70}
                 height={70}
@@ -342,7 +344,7 @@ export default function MachineHero({
         </div>
 
         {/* CLUSTER 4: HEIRLOOMS & JOURNEYS (Bangles, Postcard, Air India, Juttis, Matchbox) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 items-center justify-items-center my-8 p-4 bg-[#eeece5] rounded-xl border border-[#171512]/30 shadow-paper">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 items-center justify-items-center my-8 p-4 bg-[#faf7ee] rounded-xl border border-[#171512]/30 shadow-paper">
           {/* Bangles */}
           <div className="flex flex-col items-center">
             <MemoryObject
@@ -412,7 +414,7 @@ export default function MachineHero({
         {/* Scattered Physical Table Stickers & Ephemera */}
         <div className="flex flex-wrap items-center justify-center gap-6 pt-6 border-t-2 border-dashed border-[#171512]/20">
           <Sticker
-            src="/assets/stickers/aao_kabhi_haveli_pe.png"
+            src="/assets/stickers_v2/aao_kabhi_haveli_pe.png"
             alt="Aao Kabhi Haveli Pe"
             width={75}
             height={75}
@@ -420,7 +422,7 @@ export default function MachineHero({
             caption="आओ कभी हवेली पे!"
           />
           <Sticker
-            src="/assets/stickers/marigold_twins.png"
+            src="/assets/stickers_v2/marigold_twins.png"
             alt="Marigold Phool"
             width={75}
             height={75}
@@ -428,7 +430,7 @@ export default function MachineHero({
             caption="ताज़े गेंदे के फूल"
           />
           <Sticker
-            src="/assets/stickers/dil_se_heart.png"
+            src="/assets/stickers_v2/dil_se_heart.png"
             alt="Dil Se Heart"
             width={65}
             height={65}
@@ -436,7 +438,7 @@ export default function MachineHero({
             caption="दिल से ❤️"
           />
           <Sticker
-            src="/assets/stickers/tabla.png"
+            src="/assets/stickers_v2/tabla.png"
             alt="Tabla Pair"
             width={70}
             height={70}
@@ -444,7 +446,7 @@ export default function MachineHero({
             caption="धिन तक धिन"
           />
           <Sticker
-            src="/assets/stickers/haldirams_badge.png"
+            src="/assets/stickers_v2/haldirams_badge.png"
             alt="Haldirams Badge"
             width={75}
             height={75}
@@ -452,7 +454,7 @@ export default function MachineHero({
             caption="Taste of Tradition"
           />
           <Sticker
-            src="/assets/stickers/peacock.png"
+            src="/assets/stickers_v2/peacock.png"
             alt="Royal Indian Peacock"
             width={55}
             height={100}
@@ -460,7 +462,7 @@ export default function MachineHero({
             caption="राष्ट्रीय पक्षी मोर"
           />
           <Sticker
-            src="/assets/stickers/sun_face_folk.png"
+            src="/assets/stickers_v2/sun_face_folk.png"
             alt="Folk Sun Face"
             width={65}
             height={65}
@@ -468,7 +470,7 @@ export default function MachineHero({
             caption="शुभ प्रभात"
           />
           <Sticker
-            src="/assets/stickers/evil_eye.png"
+            src="/assets/stickers_v2/evil_eye.png"
             alt="Evil Eye Nazar"
             width={50}
             height={90}
