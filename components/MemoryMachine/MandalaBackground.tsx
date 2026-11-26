@@ -38,9 +38,11 @@ function Mandala({
   const cy = R;
   const tc = tertiaryColor || accentColor;
 
+  const round4 = (n: number) => Math.round(n * 10000) / 10000;
+
   const pt = (angle: number, r: number) => ({
-    x: cx + r * Math.cos((angle * Math.PI) / 180),
-    y: cy + r * Math.sin((angle * Math.PI) / 180),
+    x: round4(cx + r * Math.cos((angle * Math.PI) / 180)),
+    y: round4(cy + r * Math.sin((angle * Math.PI) / 180)),
   });
 
   // Rounded teardrop lotus petal
@@ -67,14 +69,14 @@ function Mandala({
   const rangDiamond = (angle: number, r: number, len: number) => {
     const center = pt(angle, r);
     const c2 = pt(angle, r);
-    const dx = (pt(angle, r + len).x - c2.x);
-    const dy = (pt(angle, r + len).y - c2.y);
-    const lx = (pt(angle + 90, r + len * 0.35).x - c2.x);
-    const ly = (pt(angle + 90, r + len * 0.35).y - c2.y);
-    return `M ${center.x + dx} ${center.y + dy}
-            L ${center.x + lx} ${center.y + ly}
-            L ${center.x - dx} ${center.y - dy}
-            L ${center.x - lx} ${center.y - ly} Z`;
+    const dx = round4(pt(angle, r + len).x - c2.x);
+    const dy = round4(pt(angle, r + len).y - c2.y);
+    const lx = round4(pt(angle + 90, r + len * 0.35).x - c2.x);
+    const ly = round4(pt(angle + 90, r + len * 0.35).y - c2.y);
+    return `M ${round4(center.x + dx)} ${round4(center.y + dy)}
+            L ${round4(center.x + lx)} ${round4(center.y + ly)}
+            L ${round4(center.x - dx)} ${round4(center.y - dy)}
+            L ${round4(center.x - lx)} ${round4(center.y - ly)} Z`;
   };
 
   const INNER_PC = Math.round(petalCount * 0.67);
